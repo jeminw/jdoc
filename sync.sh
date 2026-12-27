@@ -111,19 +111,28 @@ fi
 
 [ -f "$ROOT/$SRC_DIR/index.html" ] || die "缺少产物 $ROOT/$SRC_DIR/index.html，先去掉 SKIP_BUILD 构建"
 
+# ---- 1.5 统一本地产物权限 ----
+# macOS 自带 /usr/bin/rsync 是 openrsync（兼容 2.6.9），不支持 rsync3 的 --chmod。
+# 主题源里可能有 600 文件（如 doc-override.css），Hugo 复制后保留 600，rsync -a
+# 又带到服务器，容器内 nginx worker 无权读会 403。传输前先把目录收敛 755、文件 644
+# （大写 X 只给目录和已有执行位的文件加 x，不会给普通文件加执行位）。
+run chmod -R u+rwX,go+rX,go-w "$ROOT/$SRC_DIR"
+
 # ---- 2. 同步静态产物（--delete 镜像，排除 nginx.conf） ----
-# --chmod=D755,F644：统一远程权限，避免本地 600 的文件（如 doc-override.css）
-# 被 rsync -a 保留成 600，导致容器内 nginx worker 无权读取而 403。
 log "同步产物 -> $SERVER_HOST:$REMOTE_DIR/"
-run rsync -az --delete --chmod=D755,F644 --exclude='nginx.conf' \
+run rsync -az --delete --exclude='nginx.conf' \
   -e "ssh $SSH_OPTS" \
   "$ROOT/$SRC_DIR/" "$SERVER_HOST:$REMOTE_DIR/"
+
+# 远程权限兜底：修正历史残留的 600 文件，保证容器内 nginx 可读
+run ssh $SSH_OPTS "$SERVER_HOST" "chmod -R a+rX '$REMOTE_DIR'" || warn "远程 chmod 兜底失败"
 
 # ---- 3. 同步 nginx.conf（真源在兄弟仓；缺失只警告，不阻断产物发布） ----
 if [ -f "$NGINX_CONF" ]; then
   log "同步 nginx.conf -> $REMOTE_DIR/nginx.conf"
-  run rsync -az --chmod=F644 -e "ssh $SSH_OPTS" \
+  run rsync -az -e "ssh $SSH_OPTS" \
     "$NGINX_CONF" "$SERVER_HOST:$REMOTE_DIR/nginx.conf"
+  run ssh $SSH_OPTS "$SERVER_HOST" "chmod 644 '$REMOTE_DIR/nginx.conf'"
 else
   warn "未找到 nginx 配置：${NGINX_CONF}（跳过 conf 上传，静态产物已发布）"
 fi
