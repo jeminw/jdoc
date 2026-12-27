@@ -1,0 +1,11 @@
+# Hugo 构建产物与缓存
+public/
+resources/_gen/
+.hugo_build.lock
+
+# 系统文件
+.DS_Store
+
+# 共享 Hugo 主题：themes 是指向仓外共享主题目录（/Volumes/About/themes）的软链，
+# 主题实体是独立 git 仓，内容仓只放 content 与站点配置，故不入库。
+themes

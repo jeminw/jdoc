@@ -1,0 +1,127 @@
+# ============================================================================
+# jeminw 操作文档站 —— Hugo 配置（本仓只放 content 内容与站点配置）
+# 主题：doc（jdoc/themes 软链 -> /Volumes/About/themes，主题实体在 themes/doc）
+# 样式：统一维护在 /Volumes/About/themes/css，由 doc 主题 static/css 软链引用
+# 本地预览：/opt/homebrew/bin/hugo server -D --port 1313
+# ============================================================================
+
+baseURL = "http://localhost:1313/"
+languageCode = "zh-cn"
+defaultContentLanguage = "zh"
+title = "jeminw 操作文档"
+theme = "doc"
+
+enableRobotsTXT = true
+enableGitInfo = false
+summaryLength = 70
+copyright = "© 2026 jeminw · 操作文档 v0.1（草稿）"
+
+[params]
+  slogan = "一句话搭好你的 AI 创作链路"
+  description = "jeminw 是节点式 AI 创作工作台：在一张画布上完成文本、图片、音频、视频的生成，照片编辑与多素材后期。这里是官方操作文档。"
+  keywords = ["jeminw", "AI 创作", "节点编辑器", "工作流", "文生图", "文生视频", "操作手册"]
+  author = "jeminw"
+  # 文档章节 section 名
+  docsSection = "docs"
+  mainSections = ["docs"]
+  # 文档站顶部「打开工作台」地址（本地开发）
+  appURL = "http://localhost:5180"
+  # blog 主题自带的评论 / 统计 / 付费授权能力在覆盖层中不启用
+  comments = false
+  analyticsScript = ""
+
+[params.brand]
+  name = "jeminw"
+  mark = "j"
+  sub = "操作文档"
+  appButtonText = "打开工作台"
+  footerDesc = "节点式 AI 创作工作台 · 生成 / 编辑 / 后期一体化。本文档随产品迭代，部分界面与文案以当前实际版本为准。"
+  footerVersion = "文档版本 v0.1（草稿）"
+  copyrightName = "jeminw"
+
+[params.home]
+  eyebrow = "JEMINW · 节点式 AI 创作工作台"
+  title = "一句话搭好你的<br />AI 创作链路"
+  desc = "在一张画布上把文本、图片、音频、视频的<strong>生成</strong>、单条素材的<strong>编辑</strong>与多素材的<strong>后期</strong>串成流程；工具计费、素材、项目与账号统一管理。这里是 jeminw 的完整操作文档。"
+  startText = "开始使用"
+  startURL = "/docs/getting-started/"
+  browseText = "浏览全部文档"
+  browseURL = "/docs/"
+  points = ["六类创作节点", "画布连线编排", "后端统一计费", "本地优先存储"]
+  sectionTitle = "文档章节"
+  sectionSub = "按使用顺序组织，新手建议从「快速开始」依次读起；老用户可直接跳到对应章节。"
+  featuresTitle = "这套工作台能做什么"
+
+[[params.home.features]]
+  icon = "nodes"
+  title = "节点式画布"
+  desc = "文本、图片、音频、视频、编辑、后期六类节点，连线即流程，所见即所得。"
+
+[[params.home.features]]
+  icon = "edit"
+  title = "生成 · 编辑 · 后期"
+  desc = "模型生成新内容、单条素材编辑、多素材时间线成片，三类边界清晰。"
+
+[[params.home.features]]
+  icon = "billing"
+  title = "统一计费"
+  desc = "所有节点由后端记账扣费，预扣、结算与退款口径一致，前端不碰余额。"
+
+[[params.home.features]]
+  icon = "local"
+  title = "本地优先"
+  desc = "素材与项目数据存于本地 IndexedDB，云端同步按需开启，隐私可控。"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+    [markup.goldmark.parser]
+      autoHeadingID = true
+      autoHeadingIDType = "github"
+    [markup.goldmark.extensions]
+      definitionList = true
+      table = true
+      strikethrough = true
+      linkify = true
+      taskList = true
+  [markup.highlight]
+    codeFences = true
+    guessSyntax = true
+    lineNos = false
+    noClasses = true
+    style = "github"
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 4
+    ordered = false
+
+[menu]
+  [[menu.main]]
+    name = "首页"
+    url = "/"
+    weight = 10
+  [[menu.main]]
+    name = "文档总览"
+    url = "/docs/"
+    weight = 20
+  [[menu.main]]
+    name = "快速开始"
+    url = "/docs/getting-started/"
+    weight = 30
+  [[menu.main]]
+    name = "创作节点"
+    url = "/docs/creation-nodes/"
+    weight = 40
+  [[menu.main]]
+    name = "计费与账号"
+    url = "/docs/billing-credits/"
+    weight = 50
+  [[menu.main]]
+    name = "常见问题"
+    url = "/docs/faq/"
+    weight = 60
+
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML", "RSS"]
