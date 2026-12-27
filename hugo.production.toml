@@ -1,0 +1,9 @@
+# ============================================================================
+# 生产环境覆盖配置（hugo 构建默认 production，或显式 --environment production）
+# 与 hugo.toml 深度合并，仅覆盖本文件列出的键。
+# 本地 hugo server 默认 development，仍使用 hugo.toml 里的 localhost 地址。
+# ============================================================================
+
+[params]
+# 线上「打开工作台 / 前往工作台」按钮指向正式主站，勿填 localhost
+appURL = "https://jeminw.cn/"

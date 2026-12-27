@@ -9,3 +9,6 @@ resources/_gen/
 # 共享 Hugo 主题：themes 是指向仓外共享主题目录（/Volumes/About/themes）的软链，
 # 主题实体是独立 git 仓，内容仓只放 content 与站点配置，故不入库。
 themes
+
+# 本机发布配置（含服务器/密钥路径，不入库；模板 sync.env.example 入库）
+sync.env
