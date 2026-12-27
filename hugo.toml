@@ -14,6 +14,9 @@ theme = "doc"
 enableRobotsTXT = true
 enableGitInfo = false
 summaryLength = 70
+
+# 文档站不使用 Hugo 默认分类/标签 taxonomy，关闭其列表页与 sitemap 收录（避免薄内容）
+disableKinds = ["taxonomy", "term"]
 copyright = "© 2026 jeminw · 操作文档 v0.1（草稿）"
 
 [params]
@@ -29,6 +32,13 @@ copyright = "© 2026 jeminw · 操作文档 v0.1（草稿）"
   # blog 主题自带的评论 / 统计 / 付费授权能力在覆盖层中不启用
   comments = false
   analyticsScript = ""
+  # 搜索引擎站长验证（拿到验证码后填入，留空不输出对应 meta）
+  baiduVerify = ""
+  googleVerify = ""
+  bingVerify = ""
+  # 分享图：留空时自动使用 static/og.png；也可填绝对 URL 覆盖
+  ogImage = ""
+  twitterSite = ""
 
 [params.brand]
   name = "jeminw"
@@ -125,3 +135,8 @@ copyright = "© 2026 jeminw · 操作文档 v0.1（草稿）"
 [outputs]
   home = ["HTML", "RSS"]
   section = ["HTML", "RSS"]
+
+# 清空默认 taxonomy 定义（与 disableKinds 双保险）
+[taxonomies]
+  tag = ""
+  category = ""
