@@ -1,0 +1,2621 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-28T06:58:44.561Z",
+  "source": {
+    "jeminwRoot": "G:\\jeminw",
+    "templates": "src/flow/utils/templates.js",
+    "nodeTypes": "src/flow/utils/nodeTypes.js"
+  },
+  "groups": [
+    {
+      "key": "all",
+      "label": "全部"
+    },
+    {
+      "key": "image",
+      "label": "图片"
+    },
+    {
+      "key": "camera",
+      "label": "机位"
+    },
+    {
+      "key": "text",
+      "label": "文案"
+    },
+    {
+      "key": "audio",
+      "label": "配音"
+    },
+    {
+      "key": "video",
+      "label": "视频"
+    }
+  ],
+  "nodeTypes": {
+    "text.prompt": {
+      "type": "text.prompt",
+      "label": "提词・正向",
+      "icon": "doctext",
+      "category": "text",
+      "section": "",
+      "desc": "要什么写这里。文本能叠文本，往下接生成。",
+      "inputs": [
+        {
+          "key": "text",
+          "name": "文本",
+          "type": "text"
+        }
+      ],
+      "outputs": [
+        {
+          "key": "text",
+          "name": "文本",
+          "type": "text"
+        }
+      ],
+      "params": [
+        {
+          "key": "ref",
+          "label": "从提词库取一条",
+          "type": "ref",
+          "accept": "text"
+        },
+        {
+          "key": "text",
+          "label": "内容",
+          "type": "textarea",
+          "default": "",
+          "hint": "要什么写这里；图片用 @3 引用素材节点图，视频首/尾帧由两口连线决定"
+        }
+      ]
+    },
+    "text.negative": {
+      "type": "text.negative",
+      "label": "提词・反向",
+      "icon": "edit",
+      "category": "text",
+      "section": "",
+      "desc": "不想要什么写这里，接到生成图片的反向词口。",
+      "inputs": [
+        {
+          "key": "text",
+          "name": "文本",
+          "type": "text"
+        }
+      ],
+      "outputs": [
+        {
+          "key": "text",
+          "name": "文本",
+          "type": "text"
+        }
+      ],
+      "params": [
+        {
+          "key": "text",
+          "label": "内容",
+          "type": "textarea",
+          "default": "",
+          "hint": "不想要什么写这里"
+        }
+      ]
+    },
+    "media.image": {
+      "type": "media.image",
+      "label": "素材・图片",
+      "icon": "gallery",
+      "category": "image",
+      "section": "",
+      "desc": "一张图，只出图；要描述画面就接到提词节点里。可多张，由接线自己定义主次。",
+      "inputs": [],
+      "outputs": [
+        {
+          "key": "image",
+          "name": "图片",
+          "type": "image"
+        }
+      ],
+      "params": [
+        {
+          "key": "ref",
+          "label": "选一张图",
+          "type": "ref",
+          "accept": "image"
+        }
+      ]
+    },
+    "camera.eye": {
+      "type": "camera.eye",
+      "label": "机位・平视",
+      "icon": "camera",
+      "category": "camera",
+      "section": "",
+      "desc": "平视，人眼高度，最常用的讲述视角。",
+      "inputs": [],
+      "outputs": [
+        {
+          "key": "camera",
+          "name": "摄像机",
+          "type": "camera"
+        }
+      ],
+      "params": [
+        {
+          "key": "camera",
+          "label": "机位",
+          "type": "camera",
+          "default": {
+            "projection": "perspective",
+            "position": {
+              "x": 0,
+              "y": 1.6,
+              "z": 3
+            },
+            "target": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            },
+            "fov": 45,
+            "roll": 0,
+            "focal": 35
+          }
+        },
+        {
+          "key": "note",
+          "label": "补充说明",
+          "type": "textarea",
+          "default": "",
+          "hint": "可选：写不清的数字之外的东西，往下游一起带"
+        }
+      ]
+    },
+    "camera.high": {
+      "type": "camera.high",
+      "label": "机位・俯拍",
+      "icon": "camera",
+      "category": "camera",
+      "section": "",
+      "desc": "从上往下，压扁空间，适合看布局和关系。",
+      "inputs": [],
+      "outputs": [
+        {
+          "key": "camera",
+          "name": "摄像机",
+          "type": "camera"
+        }
+      ],
+      "params": [
+        {
+          "key": "camera",
+          "label": "机位",
+          "type": "camera",
+          "default": {
+            "projection": "perspective",
+            "position": {
+              "x": 0,
+              "y": 4.2,
+              "z": 3.4
+            },
+            "target": {
+              "x": 0,
+              "y": 0.6,
+              "z": 0
+            },
+            "fov": 50,
+            "roll": 0,
+            "focal": 35
+          }
+        },
+        {
+          "key": "note",
+          "label": "补充说明",
+          "type": "textarea",
+          "default": "",
+          "hint": "可选：写不清的数字之外的东西，往下游一起带"
+        }
+      ]
+    },
+    "camera.close": {
+      "type": "camera.close",
+      "label": "机位・特写",
+      "icon": "camera",
+      "category": "camera",
+      "section": "",
+      "desc": "贴近主体，背景压缩，适合看材质和细节。",
+      "inputs": [],
+      "outputs": [
+        {
+          "key": "camera",
+          "name": "摄像机",
+          "type": "camera"
+        }
+      ],
+      "params": [
+        {
+          "key": "camera",
+          "label": "机位",
+          "type": "camera",
+          "default": {
+            "projection": "perspective",
+            "position": {
+              "x": 0,
+              "y": 1.4,
+              "z": 1.1
+            },
+            "target": {
+              "x": 0,
+              "y": 1.2,
+              "z": 0
+            },
+            "fov": 32,
+            "roll": 0,
+            "focal": 85
+          }
+        },
+        {
+          "key": "note",
+          "label": "补充说明",
+          "type": "textarea",
+          "default": "",
+          "hint": "可选：写不清的数字之外的东西，往下游一起带"
+        }
+      ]
+    },
+    "gen.image": {
+      "type": "gen.image",
+      "label": "生成・图片",
+      "icon": "gallery",
+      "category": "process",
+      "section": "gen",
+      "desc": "出图：接底图、正向、反向、机位；没图就是文生图；提词里用 @3 引用素材节点图。",
+      "inputs": [
+        {
+          "key": "base",
+          "name": "底图",
+          "type": "image",
+          "multi": true,
+          "max": 4
+        },
+        {
+          "key": "prompt",
+          "name": "正向",
+          "type": "text"
+        },
+        {
+          "key": "negative",
+          "name": "反向",
+          "type": "text"
+        },
+        {
+          "key": "camera",
+          "name": "摄像机",
+          "type": "camera"
+        }
+      ],
+      "outputs": [
+        {
+          "key": "image",
+          "name": "图片",
+          "type": "image"
+        }
+      ],
+      "params": [
+        {
+          "key": "tool",
+          "label": "工具",
+          "type": "select",
+          "default": ""
+        },
+        {
+          "key": "mode",
+          "label": "出图方式",
+          "type": "select",
+          "default": "auto",
+          "hint": "auto：多张图走合成，一张图走图生图，没图走文生图",
+          "options": [
+            {
+              "value": "auto",
+              "label": "auto"
+            },
+            {
+              "value": "t2i",
+              "label": "t2i"
+            },
+            {
+              "value": "i2i",
+              "label": "i2i"
+            },
+            {
+              "value": "composite",
+              "label": "composite"
+            }
+          ]
+        },
+        {
+          "key": "strength",
+          "label": "重绘幅度",
+          "type": "number",
+          "default": 0.65,
+          "min": 0.1,
+          "max": 1,
+          "step": 0.05,
+          "hint": "只对图生图有效"
+        },
+        {
+          "key": "layout",
+          "label": "合成方式",
+          "type": "select",
+          "default": "center",
+          "hint": "第一张当底，其余居中叠 / 竖向堆 / 网格拼",
+          "options": [
+            {
+              "value": "center",
+              "label": "center"
+            },
+            {
+              "value": "stack",
+              "label": "stack"
+            },
+            {
+              "value": "grid",
+              "label": "grid"
+            }
+          ]
+        },
+        {
+          "key": "seed",
+          "label": "种子",
+          "type": "number",
+          "default": 0,
+          "min": 0,
+          "max": 999999,
+          "step": 1
+        }
+      ]
+    },
+    "gen.text": {
+      "type": "gen.text",
+      "label": "生成・文本",
+      "icon": "doctext",
+      "category": "process",
+      "section": "gen",
+      "desc": "出字：接一段正向提词，往下接文本。",
+      "inputs": [
+        {
+          "key": "prompt",
+          "name": "正向",
+          "type": "text"
+        }
+      ],
+      "outputs": [
+        {
+          "key": "text",
+          "name": "文本",
+          "type": "text"
+        }
+      ],
+      "params": [
+        {
+          "key": "tool",
+          "label": "工具",
+          "type": "select",
+          "default": ""
+        }
+      ]
+    },
+    "gen.audio": {
+      "type": "gen.audio",
+      "label": "生成・音频",
+      "icon": "voice",
+      "category": "process",
+      "section": "gen",
+      "desc": "出音：接一段文字稿，按稿配音。",
+      "inputs": [
+        {
+          "key": "script",
+          "name": "文字稿",
+          "type": "text"
+        }
+      ],
+      "outputs": [
+        {
+          "key": "audio",
+          "name": "音频",
+          "type": "audio"
+        }
+      ],
+      "params": [
+        {
+          "key": "tool",
+          "label": "工具",
+          "type": "select",
+          "default": ""
+        }
+      ]
+    },
+    "gen.video": {
+      "type": "gen.video",
+      "label": "生成・视频",
+      "icon": "video",
+      "category": "process",
+      "section": "gen",
+      "desc": "出视：接正向、机位；首帧接「首帧」口、尾帧接「尾帧」口，角色由连线决定。",
+      "inputs": [
+        {
+          "key": "first_frame",
+          "name": "首帧",
+          "type": "image"
+        },
+        {
+          "key": "last_frame",
+          "name": "尾帧",
+          "type": "image"
+        },
+        {
+          "key": "prompt",
+          "name": "正向",
+          "type": "text"
+        },
+        {
+          "key": "camera",
+          "name": "摄像机",
+          "type": "camera"
+        }
+      ],
+      "outputs": [
+        {
+          "key": "video",
+          "name": "视频",
+          "type": "video"
+        }
+      ],
+      "params": [
+        {
+          "key": "tool",
+          "label": "工具",
+          "type": "select",
+          "default": ""
+        }
+      ]
+    },
+    "edit.photo": {
+      "type": "edit.photo",
+      "label": "编辑・照片",
+      "icon": "edit",
+      "category": "process",
+      "section": "edit",
+      "desc": "对单张已有照片做裁剪、调色、抠图、滤镜等处理；可接一段文本指令（如 gen.text 扩写后的描述），由后端编辑 API 在原图上处理。当前文本口已就绪、编辑 API 接入中，运行按原图透传。",
+      "inputs": [
+        {
+          "key": "image",
+          "name": "图片",
+          "type": "image"
+        },
+        {
+          "key": "prompt",
+          "name": "编辑指令",
+          "type": "text"
+        }
+      ],
+      "outputs": [
+        {
+          "key": "image",
+          "name": "图片",
+          "type": "image"
+        }
+      ],
+      "params": [
+        {
+          "key": "action",
+          "label": "处理动作",
+          "type": "select",
+          "default": "crop",
+          "hint": "一个节点聚合多种照片后期动作；具体编辑器后续接入，当前运行按原图透传。",
+          "options": [
+            {
+              "value": "crop",
+              "label": "裁剪"
+            },
+            {
+              "value": "adjust",
+              "label": "调色"
+            },
+            {
+              "value": "cutout",
+              "label": "抠图"
+            },
+            {
+              "value": "filter",
+              "label": "滤镜"
+            }
+          ]
+        }
+      ]
+    },
+    "post.timeline": {
+      "type": "post.timeline",
+      "label": "后期・时间线",
+      "icon": "video",
+      "category": "process",
+      "section": "post",
+      "desc": "把多段视频、音频在时间线上做剪辑、字幕、混音与合成；画布上是入口节点，完整后期工作台后续接入。当前为骨架，输入透传。",
+      "inputs": [
+        {
+          "key": "video",
+          "name": "视频轨",
+          "type": "video",
+          "multi": true,
+          "max": 4
+        },
+        {
+          "key": "audio",
+          "name": "音频轨",
+          "type": "audio",
+          "multi": true,
+          "max": 4
+        }
+      ],
+      "outputs": [
+        {
+          "key": "video",
+          "name": "视频",
+          "type": "video"
+        }
+      ],
+      "params": []
+    },
+    "view.image": {
+      "type": "view.image",
+      "label": "预览・图片",
+      "icon": "gallery",
+      "category": "preview",
+      "section": "",
+      "desc": "成品出口：接住上游图片，在这里定比例 / 尺寸 / 张数并看成片，可继续往下游传。",
+      "inputs": [
+        {
+          "key": "image",
+          "name": "图片",
+          "type": "image"
+        }
+      ],
+      "outputs": [
+        {
+          "key": "image",
+          "name": "图片",
+          "type": "image"
+        }
+      ],
+      "params": [
+        {
+          "key": "ratio",
+          "label": "比例",
+          "type": "select",
+          "default": "1:1",
+          "hint": "选比例后，尺寸会跟着落到对应宽高比；卡片附图区先按这个比例占位",
+          "options": [
+            {
+              "value": "1:1",
+              "label": "1:1"
+            },
+            {
+              "value": "16:9",
+              "label": "16:9"
+            },
+            {
+              "value": "9:16",
+              "label": "9:16"
+            },
+            {
+              "value": "3:4",
+              "label": "3:4"
+            },
+            {
+              "value": "4:3",
+              "label": "4:3"
+            }
+          ]
+        },
+        {
+          "key": "size",
+          "label": "尺寸",
+          "type": "select",
+          "default": "1024x1024",
+          "options": [
+            {
+              "value": "1024x1024",
+              "label": "1024x1024"
+            },
+            {
+              "value": "1024x1536",
+              "label": "1024x1536"
+            },
+            {
+              "value": "1536x1024",
+              "label": "1536x1024"
+            },
+            {
+              "value": "2048x2048",
+              "label": "2048x2048"
+            }
+          ]
+        },
+        {
+          "key": "n",
+          "label": "张数",
+          "type": "number",
+          "default": 1,
+          "min": 1,
+          "max": 4,
+          "step": 1
+        },
+        {
+          "key": "fit",
+          "label": "比例占图",
+          "type": "switch",
+          "default": true
+        }
+      ]
+    },
+    "view.text": {
+      "type": "view.text",
+      "label": "预览・文本",
+      "icon": "doctext",
+      "category": "preview",
+      "section": "",
+      "desc": "接住上游生成的文本，在节点上直接看，可继续往下游传。",
+      "inputs": [
+        {
+          "key": "text",
+          "name": "文本",
+          "type": "text"
+        }
+      ],
+      "outputs": [
+        {
+          "key": "text",
+          "name": "文本",
+          "type": "text"
+        }
+      ],
+      "params": []
+    },
+    "view.audio": {
+      "type": "view.audio",
+      "label": "预览・音频",
+      "icon": "voice",
+      "category": "preview",
+      "section": "",
+      "desc": "成品出口：接住上游音频，在这里定音色并听成片，可继续往下游传。",
+      "inputs": [
+        {
+          "key": "audio",
+          "name": "音频",
+          "type": "audio"
+        }
+      ],
+      "outputs": [
+        {
+          "key": "audio",
+          "name": "音频",
+          "type": "audio"
+        }
+      ],
+      "params": [
+        {
+          "key": "voice",
+          "label": "音色",
+          "type": "select",
+          "default": "male-qn-qingse",
+          "hint": "接的是 MiniMax 的音色表，换厂商后这里要跟着换",
+          "options": [
+            {
+              "value": "male-qn-qingse",
+              "label": "青涩青年 · 男"
+            },
+            {
+              "value": "female-shaonv",
+              "label": "少女 · 女"
+            },
+            {
+              "value": "audiobook_male_1",
+              "label": "有声书 · 男"
+            },
+            {
+              "value": "audiobook_female_1",
+              "label": "有声书 · 女"
+            }
+          ]
+        }
+      ]
+    },
+    "view.video": {
+      "type": "view.video",
+      "label": "预览・视频",
+      "icon": "video",
+      "category": "preview",
+      "section": "",
+      "desc": "成品出口：接住上游视频，在这里定时长 / 分辨率并看成片，可继续往下游传。",
+      "inputs": [
+        {
+          "key": "video",
+          "name": "视频",
+          "type": "video"
+        }
+      ],
+      "outputs": [
+        {
+          "key": "video",
+          "name": "视频",
+          "type": "video"
+        }
+      ],
+      "params": [
+        {
+          "key": "duration",
+          "label": "时长",
+          "type": "number",
+          "default": 5,
+          "min": 2,
+          "max": 15,
+          "step": 1,
+          "hint": "秒。按秒计费，5 秒是常用档"
+        },
+        {
+          "key": "resolution",
+          "label": "分辨率",
+          "type": "select",
+          "default": "720p",
+          "hint": "720p 性价比最好，1080p 贵两倍多",
+          "options": [
+            {
+              "value": "480p",
+              "label": "480p"
+            },
+            {
+              "value": "720p",
+              "label": "720p"
+            },
+            {
+              "value": "1080p",
+              "label": "1080p"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "templates": [
+    {
+      "key": "blank",
+      "label": "空白画布",
+      "icon": "add",
+      "desc": "什么都不放，自己连",
+      "group": "blank",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "key": "t2i",
+      "label": "文生图",
+      "icon": "doctext",
+      "desc": "一段提示词直接出图",
+      "group": "image",
+      "nodes": [
+        {
+          "id": "n0",
+          "type": "text.prompt",
+          "x": 80,
+          "y": 130,
+          "params": {}
+        },
+        {
+          "id": "n1",
+          "type": "gen.image",
+          "x": 380,
+          "y": 100,
+          "params": {}
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "from": "n0",
+          "fromPort": "text",
+          "to": "n1",
+          "toPort": "prompt"
+        }
+      ]
+    },
+    {
+      "key": "i2i",
+      "label": "图生图",
+      "icon": "palette",
+      "desc": "拿库里一张图当底，按提示词重绘",
+      "group": "image",
+      "nodes": [
+        {
+          "id": "n0",
+          "type": "media.image",
+          "x": 60,
+          "y": 120,
+          "params": {}
+        },
+        {
+          "id": "n1",
+          "type": "text.prompt",
+          "x": 60,
+          "y": 260,
+          "params": {}
+        },
+        {
+          "id": "n2",
+          "type": "gen.image",
+          "x": 380,
+          "y": 110,
+          "params": {
+            "mode": "i2i",
+            "strength": 0.6
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "from": "n0",
+          "fromPort": "image",
+          "to": "n2",
+          "toPort": "base"
+        },
+        {
+          "id": "e1",
+          "from": "n1",
+          "fromPort": "text",
+          "to": "n2",
+          "toPort": "prompt"
+        }
+      ]
+    },
+    {
+      "key": "composite",
+      "label": "主图合成",
+      "icon": "combine",
+      "desc": "一张主图 + 多张参考图，合成一张新的",
+      "group": "image",
+      "nodes": [
+        {
+          "id": "n0",
+          "type": "media.image",
+          "x": 40,
+          "y": 90,
+          "params": {}
+        },
+        {
+          "id": "n1",
+          "type": "media.image",
+          "x": 40,
+          "y": 250,
+          "params": {}
+        },
+        {
+          "id": "n2",
+          "type": "media.image",
+          "x": 40,
+          "y": 410,
+          "params": {}
+        },
+        {
+          "id": "n3",
+          "type": "text.prompt",
+          "x": 330,
+          "y": 90,
+          "params": {}
+        },
+        {
+          "id": "n4",
+          "type": "gen.image",
+          "x": 620,
+          "y": 170,
+          "params": {
+            "mode": "composite",
+            "layout": "center"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "from": "n0",
+          "fromPort": "image",
+          "to": "n4",
+          "toPort": "base"
+        },
+        {
+          "id": "e1",
+          "from": "n1",
+          "fromPort": "image",
+          "to": "n4",
+          "toPort": "base"
+        },
+        {
+          "id": "e2",
+          "from": "n2",
+          "fromPort": "image",
+          "to": "n4",
+          "toPort": "base"
+        },
+        {
+          "id": "e3",
+          "from": "n3",
+          "fromPort": "text",
+          "to": "n4",
+          "toPort": "prompt"
+        }
+      ]
+    },
+    {
+      "key": "t2i-neg",
+      "label": "文生图 · 反向词",
+      "icon": "edit",
+      "desc": "正向要什么，反向排除不想要的",
+      "group": "image",
+      "nodes": [
+        {
+          "id": "n0",
+          "type": "text.prompt",
+          "x": 60,
+          "y": 90,
+          "params": {}
+        },
+        {
+          "id": "n1",
+          "type": "text.negative",
+          "x": 60,
+          "y": 250,
+          "params": {}
+        },
+        {
+          "id": "n2",
+          "type": "gen.image",
+          "x": 380,
+          "y": 150,
+          "params": {}
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "from": "n0",
+          "fromPort": "text",
+          "to": "n2",
+          "toPort": "prompt"
+        },
+        {
+          "id": "e1",
+          "from": "n1",
+          "fromPort": "text",
+          "to": "n2",
+          "toPort": "negative"
+        }
+      ]
+    },
+    {
+      "key": "i2i-strong",
+      "label": "高幅度重绘",
+      "icon": "brush",
+      "desc": "大幅改画风与构图，只保留大致内容",
+      "group": "image",
+      "nodes": [
+        {
+          "id": "n0",
+          "type": "media.image",
+          "x": 60,
+          "y": 120,
+          "params": {}
+        },
+        {
+          "id": "n1",
+          "type": "text.prompt",
+          "x": 60,
+          "y": 260,
+          "params": {}
+        },
+        {
+          "id": "n2",
+          "type": "gen.image",
+          "x": 380,
+          "y": 110,
+          "params": {
+            "mode": "i2i",
+            "strength": 0.9
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "from": "n0",
+          "fromPort": "image",
+          "to": "n2",
+          "toPort": "base"
+        },
+        {
+          "id": "e1",
+          "from": "n1",
+          "fromPort": "text",
+          "to": "n2",
+          "toPort": "prompt"
+        }
+      ]
+    },
+    {
+      "key": "i2i-light",
+      "label": "轻幅度微调",
+      "icon": "image",
+      "desc": "保留原图，只做局部小改",
+      "group": "image",
+      "nodes": [
+        {
+          "id": "n0",
+          "type": "media.image",
+          "x": 60,
+          "y": 120,
+          "params": {}
+        },
+        {
+          "id": "n1",
+          "type": "text.prompt",
+          "x": 60,
+          "y": 260,
+          "params": {}
+        },
+        {
+          "id": "n2",
+          "type": "gen.image",
+          "x": 380,
+          "y": 110,
+          "params": {
+            "mode": "i2i",
+            "strength": 0.3
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "from": "n0",
+          "fromPort": "image",
+          "to": "n2",
+          "toPort": "base"
+        },
+        {
+          "id": "e1",
+          "from": "n1",
+          "fromPort": "text",
+          "to": "n2",
+          "toPort": "prompt"
+        }
+      ]
+    },
+    {
+      "key": "ref-2",
+      "label": "双参考融合",
+      "icon": "images",
+      "desc": "两张参考图竖向堆叠融合",
+      "group": "image",
+      "nodes": [
+        {
+          "id": "n0",
+          "type": "media.image",
+          "x": 50,
+          "y": 80,
+          "params": {}
+        },
+        {
+          "id": "n1",
+          "type": "media.image",
+          "x": 50,
+          "y": 240,
+          "params": {}
+        },
+        {
+          "id": "n2",
+          "type": "text.prompt",
+          "x": 300,
+          "y": 80,
+          "params": {}
+        },
+        {
+          "id": "n3",
+          "type": "gen.image",
+          "x": 560,
+          "y": 150,
+          "params": {
+            "mode": "composite",
+            "layout": "stack"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "from": "n0",
+          "fromPort": "image",
+          "to": "n3",
+          "toPort": "base"
+        },
+        {
+          "id": "e1",
+          "from": "n1",
+          "fromPort": "image",
+          "to": "n3",
+          "toPort": "base"
+        },
+        {
+          "id": "e2",
+          "from": "n2",
+          "fromPort": "text",
+          "to": "n3",
+          "toPort": "prompt"
+        }
+      ]
+    },
+    {
+      "key": "ref-3",
+      "label": "三参考拼贴",
+      "icon": "material",
+      "desc": "三张参考图按网格拼到一张",
+      "group": "image",
+      "nodes": [
+        {
+          "id": "n0",
+          "type": "media.image",
+          "x": 50,
+          "y": 60,
+          "params": {}
+        },
+        {
+          "id": "n1",
+          "type": "media.image",
+          "x": 50,
+          "y": 210,
+          "params": {}
+        },
+        {
+          "id": "n2",
+          "type": "media.image",
+          "x": 50,
+          "y": 360,
+          "params": {}
+        },
+        {
+          "id": "n3",
+          "type": "text.prompt",
+          "x": 300,
+          "y": 120,
+          "params": {}
+        },
+        {
+          "id": "n4",
+          "type": "gen.image",
+          "x": 560,
+          "y": 180,
+          "params": {
+            "mode": "composite",
+            "layout": "grid"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "from": "n0",
+          "fromPort": "image",
+          "to": "n4",
+          "toPort": "base"
+        },
+        {
+          "id": "e1",
+          "from": "n1",
+          "fromPort": "image",
+          "to": "n4",
+          "toPort": "base"
+        },
+        {
+          "id": "e2",
+          "from": "n2",
+          "fromPort": "image",
+          "to": "n4",
+          "toPort": "base"
+        },
+        {
+          "id": "e3",
+          "from": "n3",
+          "fromPort": "text",
+          "to": "n4",
+          "toPort": "prompt"
+        }
+      ]
+    },
+    {
+      "key": "main-ref",
+      "label": "主图带参考",
+      "icon": "gallery",
+      "desc": "主图打底，参考图提供风格细节",
+      "group": "image",
+      "nodes": [
+        {
+          "id": "n0",
+          "type": "media.image",
+          "x": 50,
+          "y": 110,
+          "params": {}
+        },
+        {
+          "id": "n1",
+          "type": "media.image",
+          "x": 50,
+          "y": 280,
+          "params": {}
+        },
+        {
+          "id": "n2",
+          "type": "text.prompt",
+          "x": 300,
+          "y": 110,
+          "params": {}
+        },
+        {
+          "id": "n3",
+          "type": "gen.image",
+          "x": 560,
+          "y": 160,
+          "params": {
+            "mode": "composite",
+            "layout": "center"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "from": "n0",
+          "fromPort": "image",
+          "to": "n3",
+          "toPort": "base"
+        },
+        {
+          "id": "e1",
+          "from": "n1",
+          "fromPort": "image",
+          "to": "n3",
+          "toPort": "base"
+        },
+        {
+          "id": "e2",
+          "from": "n2",
+          "fromPort": "text",
+          "to": "n3",
+          "toPort": "prompt"
+        }
+      ]
+    },
+    {
+      "key": "cam-eye",
+      "label": "平视机位出图",
+      "icon": "camera",
+      "desc": "人眼高度平视视角，最常用",
+      "group": "camera",
+      "nodes": [
+        {
+          "id": "n0",
+          "type": "text.prompt",
+          "x": 60,
+          "y": 120,
+          "params": {}
+        },
+        {
+          "id": "n1",
+          "type": "camera.eye",
+          "x": 60,
+          "y": 280,
+          "params": {}
+        },
+        {
+          "id": "n2",
+          "type": "gen.image",
+          "x": 380,
+          "y": 170,
+          "params": {}
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "from": "n0",
+          "fromPort": "text",
+          "to": "n2",
+          "toPort": "prompt"
+        },
+        {
+          "id": "e1",
+          "from": "n1",
+          "fromPort": "camera",
+          "to": "n2",
+          "toPort": "camera"
+        }
+      ]
+    },
+    {
+      "key": "cam-high",
+      "label": "俯拍布局图",
+      "icon": "camera",
+      "desc": "从上往下看布局与关系",
+      "group": "camera",
+      "nodes": [
+        {
+          "id": "n0",
+          "type": "text.prompt",
+          "x": 60,
+          "y": 120,
+          "params": {}
+        },
+        {
+          "id": "n1",
+          "type": "camera.high",
+          "x": 60,
+          "y": 280,
+          "params": {}
+        },
+        {
+          "id": "n2",
+          "type": "gen.image",
+          "x": 380,
+          "y": 170,
+          "params": {}
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "from": "n0",
+          "fromPort": "text",
+          "to": "n2",
+          "toPort": "prompt"
+        },
+        {
+          "id": "e1",
+          "from": "n1",
+          "fromPort": "camera",
+          "to": "n2",
+          "toPort": "camera"
+        }
+      ]
+    },
+    {
+      "key": "cam-close",
+      "label": "特写材质",
+      "icon": "camera",
+      "desc": "贴近主体，突出材质与细节",
+      "group": "camera",
+      "nodes": [
+        {
+          "id": "n0",
+          "type": "text.prompt",
+          "x": 60,
+          "y": 120,
+          "params": {}
+        },
+        {
+          "id": "n1",
+          "type": "camera.close",
+          "x": 60,
+          "y": 280,
+          "params": {}
+        },
+        {
+          "id": "n2",
+          "type": "gen.image",
+          "x": 380,
+          "y": 170,
+          "params": {}
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "from": "n0",
+          "fromPort": "text",
+          "to": "n2",
+          "toPort": "prompt"
+        },
+        {
+          "id": "e1",
+          "from": "n1",
+          "fromPort": "camera",
+          "to": "n2",
+          "toPort": "camera"
+        }
+      ]
+    },
+    {
+      "key": "text-gen",
+      "label": "生成文案",
+      "icon": "doctext",
+      "desc": "一段要求直接写出文案",
+      "group": "text",
+      "nodes": [
+        {
+          "id": "n0",
+          "type": "text.prompt",
+          "x": 80,
+          "y": 130,
+          "params": {}
+        },
+        {
+          "id": "n1",
+          "type": "gen.text",
+          "x": 380,
+          "y": 110,
+          "params": {}
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "from": "n0",
+          "fromPort": "text",
+          "to": "n1",
+          "toPort": "prompt"
+        }
+      ]
+    },
+    {
+      "key": "text-expand",
+      "label": "提词扩写",
+      "icon": "edit",
+      "desc": "把一句短想法扩成完整提示词",
+      "group": "text",
+      "nodes": [
+        {
+          "id": "n0",
+          "type": "text.prompt",
+          "x": 80,
+          "y": 130,
+          "params": {}
+        },
+        {
+          "id": "n1",
+          "type": "gen.text",
+          "x": 380,
+          "y": 110,
+          "params": {}
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "from": "n0",
+          "fromPort": "text",
+          "to": "n1",
+          "toPort": "prompt"
+        }
+      ]
+    },
+    {
+      "key": "audio-voice",
+      "label": "文字配音",
+      "icon": "voice",
+      "desc": "按文字稿生成一段配音",
+      "group": "audio",
+      "nodes": [
+        {
+          "id": "n0",
+          "type": "text.prompt",
+          "x": 80,
+          "y": 130,
+          "params": {}
+        },
+        {
+          "id": "n1",
+          "type": "gen.audio",
+          "x": 380,
+          "y": 110,
+          "params": {}
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "from": "n0",
+          "fromPort": "text",
+          "to": "n1",
+          "toPort": "script"
+        }
+      ]
+    },
+    {
+      "key": "video-img",
+      "label": "图生视频",
+      "icon": "video",
+      "desc": "拿一张首图，按提示词动起来",
+      "group": "video",
+      "nodes": [
+        {
+          "id": "n0",
+          "type": "media.image",
+          "x": 60,
+          "y": 120,
+          "params": {}
+        },
+        {
+          "id": "n1",
+          "type": "text.prompt",
+          "x": 60,
+          "y": 280,
+          "params": {}
+        },
+        {
+          "id": "n2",
+          "type": "gen.video",
+          "x": 380,
+          "y": 170,
+          "params": {}
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "from": "n0",
+          "fromPort": "image",
+          "to": "n2",
+          "toPort": "first_frame"
+        },
+        {
+          "id": "e1",
+          "from": "n1",
+          "fromPort": "text",
+          "to": "n2",
+          "toPort": "prompt"
+        }
+      ]
+    },
+    {
+      "key": "video-text",
+      "label": "文生视频",
+      "icon": "film",
+      "desc": "一段描述直接生成视频片段",
+      "group": "video",
+      "nodes": [
+        {
+          "id": "n0",
+          "type": "text.prompt",
+          "x": 80,
+          "y": 130,
+          "params": {}
+        },
+        {
+          "id": "n1",
+          "type": "gen.video",
+          "x": 380,
+          "y": 110,
+          "params": {}
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "from": "n0",
+          "fromPort": "text",
+          "to": "n1",
+          "toPort": "prompt"
+        }
+      ]
+    },
+    {
+      "key": "video-cam",
+      "label": "机位运镜视频",
+      "icon": "camera",
+      "desc": "首图 + 机位，按镜头运动出视频",
+      "group": "video",
+      "nodes": [
+        {
+          "id": "n0",
+          "type": "media.image",
+          "x": 50,
+          "y": 90,
+          "params": {}
+        },
+        {
+          "id": "n1",
+          "type": "text.prompt",
+          "x": 50,
+          "y": 250,
+          "params": {}
+        },
+        {
+          "id": "n2",
+          "type": "camera.eye",
+          "x": 300,
+          "y": 90,
+          "params": {}
+        },
+        {
+          "id": "n3",
+          "type": "gen.video",
+          "x": 560,
+          "y": 170,
+          "params": {}
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "from": "n0",
+          "fromPort": "image",
+          "to": "n3",
+          "toPort": "first_frame"
+        },
+        {
+          "id": "e1",
+          "from": "n1",
+          "fromPort": "text",
+          "to": "n3",
+          "toPort": "prompt"
+        },
+        {
+          "id": "e2",
+          "from": "n2",
+          "fromPort": "camera",
+          "to": "n3",
+          "toPort": "camera"
+        }
+      ]
+    },
+    {
+      "key": "product",
+      "label": "商品主图",
+      "icon": "project",
+      "desc": "产品图打底，配提示词出电商主图",
+      "group": "image",
+      "nodes": [
+        {
+          "id": "n0",
+          "type": "media.image",
+          "x": 60,
+          "y": 120,
+          "params": {}
+        },
+        {
+          "id": "n1",
+          "type": "text.prompt",
+          "x": 60,
+          "y": 260,
+          "params": {}
+        },
+        {
+          "id": "n2",
+          "type": "gen.image",
+          "x": 380,
+          "y": 110,
+          "params": {
+            "mode": "i2i"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "from": "n0",
+          "fromPort": "image",
+          "to": "n2",
+          "toPort": "base"
+        },
+        {
+          "id": "e1",
+          "from": "n1",
+          "fromPort": "text",
+          "to": "n2",
+          "toPort": "prompt"
+        }
+      ]
+    },
+    {
+      "key": "portrait",
+      "label": "人像参考",
+      "icon": "user",
+      "desc": "参考人物形象，生成对应人像",
+      "group": "image",
+      "nodes": [
+        {
+          "id": "n0",
+          "type": "media.image",
+          "x": 60,
+          "y": 120,
+          "params": {}
+        },
+        {
+          "id": "n1",
+          "type": "text.prompt",
+          "x": 60,
+          "y": 260,
+          "params": {}
+        },
+        {
+          "id": "n2",
+          "type": "gen.image",
+          "x": 380,
+          "y": 110,
+          "params": {
+            "mode": "i2i"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "from": "n0",
+          "fromPort": "image",
+          "to": "n2",
+          "toPort": "base"
+        },
+        {
+          "id": "e1",
+          "from": "n1",
+          "fromPort": "text",
+          "to": "n2",
+          "toPort": "prompt"
+        }
+      ]
+    },
+    {
+      "key": "poster",
+      "label": "海报合成",
+      "icon": "frame",
+      "desc": "主图 + 参考 + 文案，合成海报",
+      "group": "image",
+      "nodes": [
+        {
+          "id": "n0",
+          "type": "media.image",
+          "x": 50,
+          "y": 90,
+          "params": {}
+        },
+        {
+          "id": "n1",
+          "type": "media.image",
+          "x": 50,
+          "y": 260,
+          "params": {}
+        },
+        {
+          "id": "n2",
+          "type": "text.prompt",
+          "x": 300,
+          "y": 120,
+          "params": {}
+        },
+        {
+          "id": "n3",
+          "type": "gen.image",
+          "x": 560,
+          "y": 170,
+          "params": {
+            "mode": "composite",
+            "layout": "center"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "from": "n0",
+          "fromPort": "image",
+          "to": "n3",
+          "toPort": "base"
+        },
+        {
+          "id": "e1",
+          "from": "n1",
+          "fromPort": "image",
+          "to": "n3",
+          "toPort": "base"
+        },
+        {
+          "id": "e2",
+          "from": "n2",
+          "fromPort": "text",
+          "to": "n3",
+          "toPort": "prompt"
+        }
+      ]
+    },
+    {
+      "key": "mood",
+      "label": "氛围色板",
+      "icon": "palette",
+      "desc": "参考图定色调，出同氛围画面",
+      "group": "image",
+      "nodes": [
+        {
+          "id": "n0",
+          "type": "media.image",
+          "x": 60,
+          "y": 120,
+          "params": {}
+        },
+        {
+          "id": "n1",
+          "type": "text.prompt",
+          "x": 60,
+          "y": 260,
+          "params": {}
+        },
+        {
+          "id": "n2",
+          "type": "gen.image",
+          "x": 380,
+          "y": 110,
+          "params": {
+            "mode": "i2i"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "from": "n0",
+          "fromPort": "image",
+          "to": "n2",
+          "toPort": "base"
+        },
+        {
+          "id": "e1",
+          "from": "n1",
+          "fromPort": "text",
+          "to": "n2",
+          "toPort": "prompt"
+        }
+      ]
+    },
+    {
+      "key": "character",
+      "label": "角色设定",
+      "icon": "hand",
+      "desc": "多角度参考统一同一角色形象",
+      "group": "image",
+      "nodes": [
+        {
+          "id": "n0",
+          "type": "media.image",
+          "x": 50,
+          "y": 60,
+          "params": {}
+        },
+        {
+          "id": "n1",
+          "type": "media.image",
+          "x": 50,
+          "y": 210,
+          "params": {}
+        },
+        {
+          "id": "n2",
+          "type": "media.image",
+          "x": 50,
+          "y": 360,
+          "params": {}
+        },
+        {
+          "id": "n3",
+          "type": "text.prompt",
+          "x": 300,
+          "y": 120,
+          "params": {}
+        },
+        {
+          "id": "n4",
+          "type": "gen.image",
+          "x": 560,
+          "y": 180,
+          "params": {
+            "mode": "composite",
+            "layout": "stack"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "from": "n0",
+          "fromPort": "image",
+          "to": "n4",
+          "toPort": "base"
+        },
+        {
+          "id": "e1",
+          "from": "n1",
+          "fromPort": "image",
+          "to": "n4",
+          "toPort": "base"
+        },
+        {
+          "id": "e2",
+          "from": "n2",
+          "fromPort": "image",
+          "to": "n4",
+          "toPort": "base"
+        },
+        {
+          "id": "e3",
+          "from": "n3",
+          "fromPort": "text",
+          "to": "n4",
+          "toPort": "prompt"
+        }
+      ]
+    },
+    {
+      "key": "bg",
+      "label": "背景延展",
+      "icon": "gallery",
+      "desc": "按描述生成可复用底图",
+      "group": "image",
+      "nodes": [
+        {
+          "id": "n0",
+          "type": "text.prompt",
+          "x": 80,
+          "y": 130,
+          "params": {}
+        },
+        {
+          "id": "n1",
+          "type": "gen.image",
+          "x": 380,
+          "y": 100,
+          "params": {
+            "size": "1536x1024"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "from": "n0",
+          "fromPort": "text",
+          "to": "n1",
+          "toPort": "prompt"
+        }
+      ]
+    },
+    {
+      "key": "combo-grid",
+      "label": "多图网格拼版",
+      "icon": "grid",
+      "desc": "多张图拼成一张网格版面",
+      "group": "image",
+      "nodes": [
+        {
+          "id": "n0",
+          "type": "media.image",
+          "x": 50,
+          "y": 80,
+          "params": {}
+        },
+        {
+          "id": "n1",
+          "type": "media.image",
+          "x": 50,
+          "y": 230,
+          "params": {}
+        },
+        {
+          "id": "n2",
+          "type": "media.image",
+          "x": 50,
+          "y": 380,
+          "params": {}
+        },
+        {
+          "id": "n3",
+          "type": "gen.image",
+          "x": 560,
+          "y": 180,
+          "params": {
+            "mode": "composite",
+            "layout": "grid"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "from": "n0",
+          "fromPort": "image",
+          "to": "n3",
+          "toPort": "base"
+        },
+        {
+          "id": "e1",
+          "from": "n1",
+          "fromPort": "image",
+          "to": "n3",
+          "toPort": "base"
+        },
+        {
+          "id": "e2",
+          "from": "n2",
+          "fromPort": "image",
+          "to": "n3",
+          "toPort": "base"
+        }
+      ]
+    },
+    {
+      "key": "remix",
+      "label": "二创混搭",
+      "icon": "combine",
+      "desc": "主图混搭参考元素做二次创作",
+      "group": "image",
+      "nodes": [
+        {
+          "id": "n0",
+          "type": "media.image",
+          "x": 50,
+          "y": 110,
+          "params": {}
+        },
+        {
+          "id": "n1",
+          "type": "media.image",
+          "x": 50,
+          "y": 280,
+          "params": {}
+        },
+        {
+          "id": "n2",
+          "type": "text.prompt",
+          "x": 300,
+          "y": 110,
+          "params": {}
+        },
+        {
+          "id": "n3",
+          "type": "gen.image",
+          "x": 560,
+          "y": 160,
+          "params": {
+            "mode": "i2i"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "from": "n0",
+          "fromPort": "image",
+          "to": "n3",
+          "toPort": "base"
+        },
+        {
+          "id": "e1",
+          "from": "n1",
+          "fromPort": "image",
+          "to": "n3",
+          "toPort": "base"
+        },
+        {
+          "id": "e2",
+          "from": "n2",
+          "fromPort": "text",
+          "to": "n3",
+          "toPort": "prompt"
+        }
+      ]
+    },
+    {
+      "key": "ad",
+      "label": "广告配图",
+      "icon": "chat",
+      "desc": "参考图 + 卖点描述出广告图",
+      "group": "image",
+      "nodes": [
+        {
+          "id": "n0",
+          "type": "media.image",
+          "x": 60,
+          "y": 120,
+          "params": {}
+        },
+        {
+          "id": "n1",
+          "type": "text.prompt",
+          "x": 60,
+          "y": 280,
+          "params": {}
+        },
+        {
+          "id": "n2",
+          "type": "gen.image",
+          "x": 380,
+          "y": 130,
+          "params": {
+            "mode": "composite",
+            "layout": "center"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "from": "n0",
+          "fromPort": "image",
+          "to": "n2",
+          "toPort": "base"
+        },
+        {
+          "id": "e1",
+          "from": "n1",
+          "fromPort": "text",
+          "to": "n2",
+          "toPort": "prompt"
+        }
+      ]
+    },
+    {
+      "key": "story",
+      "label": "分镜首帧",
+      "icon": "film",
+      "desc": "首图 + 机位 + 描述，定分镜画面",
+      "group": "video",
+      "nodes": [
+        {
+          "id": "n0",
+          "type": "media.image",
+          "x": 50,
+          "y": 90,
+          "params": {}
+        },
+        {
+          "id": "n1",
+          "type": "text.prompt",
+          "x": 50,
+          "y": 250,
+          "params": {}
+        },
+        {
+          "id": "n2",
+          "type": "camera.close",
+          "x": 300,
+          "y": 90,
+          "params": {}
+        },
+        {
+          "id": "n3",
+          "type": "gen.video",
+          "x": 560,
+          "y": 170,
+          "params": {}
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "from": "n0",
+          "fromPort": "image",
+          "to": "n3",
+          "toPort": "first_frame"
+        },
+        {
+          "id": "e1",
+          "from": "n1",
+          "fromPort": "text",
+          "to": "n3",
+          "toPort": "prompt"
+        },
+        {
+          "id": "e2",
+          "from": "n2",
+          "fromPort": "camera",
+          "to": "n3",
+          "toPort": "camera"
+        }
+      ]
+    },
+    {
+      "key": "logo",
+      "label": "图形标志",
+      "icon": "icon",
+      "desc": "简洁描述出图形 logo 雏形",
+      "group": "image",
+      "nodes": [
+        {
+          "id": "n0",
+          "type": "text.prompt",
+          "x": 80,
+          "y": 130,
+          "params": {}
+        },
+        {
+          "id": "n1",
+          "type": "gen.image",
+          "x": 380,
+          "y": 100,
+          "params": {}
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "from": "n0",
+          "fromPort": "text",
+          "to": "n1",
+          "toPort": "prompt"
+        }
+      ]
+    },
+    {
+      "key": "t2i-view",
+      "label": "文生图预览",
+      "icon": "gallery",
+      "desc": "提示词生成图片并接到预览出口",
+      "group": "image",
+      "nodes": [
+        {
+          "id": "n0",
+          "type": "text.prompt",
+          "x": 60,
+          "y": 130,
+          "params": {}
+        },
+        {
+          "id": "n1",
+          "type": "gen.image",
+          "x": 360,
+          "y": 130,
+          "params": {}
+        },
+        {
+          "id": "n2",
+          "type": "view.image",
+          "x": 660,
+          "y": 130,
+          "params": {}
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "from": "n0",
+          "fromPort": "text",
+          "to": "n1",
+          "toPort": "prompt"
+        },
+        {
+          "id": "e1",
+          "from": "n1",
+          "fromPort": "image",
+          "to": "n2",
+          "toPort": "image"
+        }
+      ]
+    },
+    {
+      "key": "text-view",
+      "label": "文本生成预览",
+      "icon": "doctext",
+      "desc": "文案生成后接到文本预览节点",
+      "group": "text",
+      "nodes": [
+        {
+          "id": "n0",
+          "type": "text.prompt",
+          "x": 60,
+          "y": 130,
+          "params": {}
+        },
+        {
+          "id": "n1",
+          "type": "gen.text",
+          "x": 360,
+          "y": 130,
+          "params": {}
+        },
+        {
+          "id": "n2",
+          "type": "view.text",
+          "x": 660,
+          "y": 130,
+          "params": {}
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "from": "n0",
+          "fromPort": "text",
+          "to": "n1",
+          "toPort": "prompt"
+        },
+        {
+          "id": "e1",
+          "from": "n1",
+          "fromPort": "text",
+          "to": "n2",
+          "toPort": "text"
+        }
+      ]
+    },
+    {
+      "key": "audio-voice-view",
+      "label": "文字配音预览",
+      "icon": "voice",
+      "desc": "文字稿生成配音并在预览节点试听",
+      "group": "audio",
+      "nodes": [
+        {
+          "id": "n0",
+          "type": "text.prompt",
+          "x": 60,
+          "y": 130,
+          "params": {}
+        },
+        {
+          "id": "n1",
+          "type": "gen.audio",
+          "x": 360,
+          "y": 130,
+          "params": {}
+        },
+        {
+          "id": "n2",
+          "type": "view.audio",
+          "x": 660,
+          "y": 130,
+          "params": {}
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "from": "n0",
+          "fromPort": "text",
+          "to": "n1",
+          "toPort": "script"
+        },
+        {
+          "id": "e1",
+          "from": "n1",
+          "fromPort": "audio",
+          "to": "n2",
+          "toPort": "audio"
+        }
+      ]
+    },
+    {
+      "key": "video-img-view",
+      "label": "图生视频预览",
+      "icon": "video",
+      "desc": "首帧图加描述生成视频并预览",
+      "group": "video",
+      "nodes": [
+        {
+          "id": "n0",
+          "type": "media.image",
+          "x": 40,
+          "y": 80,
+          "params": {}
+        },
+        {
+          "id": "n1",
+          "type": "text.prompt",
+          "x": 40,
+          "y": 240,
+          "params": {}
+        },
+        {
+          "id": "n2",
+          "type": "gen.video",
+          "x": 350,
+          "y": 160,
+          "params": {}
+        },
+        {
+          "id": "n3",
+          "type": "view.video",
+          "x": 670,
+          "y": 160,
+          "params": {}
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "from": "n0",
+          "fromPort": "image",
+          "to": "n2",
+          "toPort": "first_frame"
+        },
+        {
+          "id": "e1",
+          "from": "n1",
+          "fromPort": "text",
+          "to": "n2",
+          "toPort": "prompt"
+        },
+        {
+          "id": "e2",
+          "from": "n2",
+          "fromPort": "video",
+          "to": "n3",
+          "toPort": "video"
+        }
+      ]
+    },
+    {
+      "key": "edit-photo",
+      "label": "照片编辑",
+      "icon": "edit",
+      "desc": "原图加编辑指令，经照片编辑节点输出",
+      "group": "image",
+      "nodes": [
+        {
+          "id": "n0",
+          "type": "media.image",
+          "x": 40,
+          "y": 90,
+          "params": {}
+        },
+        {
+          "id": "n1",
+          "type": "text.prompt",
+          "x": 40,
+          "y": 250,
+          "params": {}
+        },
+        {
+          "id": "n2",
+          "type": "edit.photo",
+          "x": 350,
+          "y": 160,
+          "params": {}
+        },
+        {
+          "id": "n3",
+          "type": "view.image",
+          "x": 670,
+          "y": 160,
+          "params": {}
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "from": "n0",
+          "fromPort": "image",
+          "to": "n2",
+          "toPort": "image"
+        },
+        {
+          "id": "e1",
+          "from": "n1",
+          "fromPort": "text",
+          "to": "n2",
+          "toPort": "prompt"
+        },
+        {
+          "id": "e2",
+          "from": "n2",
+          "fromPort": "image",
+          "to": "n3",
+          "toPort": "image"
+        }
+      ]
+    },
+    {
+      "key": "post-timeline",
+      "label": "时间线成片",
+      "icon": "video",
+      "desc": "视频和音频汇入时间线，导出成片预览",
+      "group": "video",
+      "nodes": [
+        {
+          "id": "n0",
+          "type": "text.prompt",
+          "x": 40,
+          "y": 70,
+          "params": {}
+        },
+        {
+          "id": "n1",
+          "type": "gen.audio",
+          "x": 330,
+          "y": 70,
+          "params": {}
+        },
+        {
+          "id": "n2",
+          "type": "media.image",
+          "x": 40,
+          "y": 250,
+          "params": {}
+        },
+        {
+          "id": "n3",
+          "type": "text.prompt",
+          "x": 40,
+          "y": 390,
+          "params": {}
+        },
+        {
+          "id": "n4",
+          "type": "gen.video",
+          "x": 330,
+          "y": 300,
+          "params": {}
+        },
+        {
+          "id": "n5",
+          "type": "post.timeline",
+          "x": 650,
+          "y": 190,
+          "params": {}
+        },
+        {
+          "id": "n6",
+          "type": "view.video",
+          "x": 930,
+          "y": 190,
+          "params": {}
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "from": "n0",
+          "fromPort": "text",
+          "to": "n1",
+          "toPort": "script"
+        },
+        {
+          "id": "e1",
+          "from": "n1",
+          "fromPort": "audio",
+          "to": "n5",
+          "toPort": "audio"
+        },
+        {
+          "id": "e2",
+          "from": "n2",
+          "fromPort": "image",
+          "to": "n4",
+          "toPort": "first_frame"
+        },
+        {
+          "id": "e3",
+          "from": "n3",
+          "fromPort": "text",
+          "to": "n4",
+          "toPort": "prompt"
+        },
+        {
+          "id": "e4",
+          "from": "n4",
+          "fromPort": "video",
+          "to": "n5",
+          "toPort": "video"
+        },
+        {
+          "id": "e5",
+          "from": "n5",
+          "fromPort": "video",
+          "to": "n6",
+          "toPort": "video"
+        }
+      ]
+    }
+  ]
+}

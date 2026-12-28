@@ -1,0 +1,50 @@
+{{- $template := .Get "template" | default "" -}}
+{{- $compact := .Get "compact" | default "false" -}}
+{{- $caption := .Get "caption" | default "" -}}
+{{- $isCompact := eq $compact "true" -}}
+{{- if not (.Page.Scratch.Get "flowGalleryAssetsLoaded") -}}
+  {{- .Page.Scratch.Set "flowGalleryAssetsLoaded" true -}}
+  <link rel="stylesheet" href="{{ "css/flow-gallery.css?v=20261228-node-diagrams-1" | relURL }}">
+  <script src="{{ "js/flow-canvas.js?v=20261228-node-diagrams-1" | relURL }}" data-flow-canvas defer></script>
+{{- end -}}
+<figure
+  class="flow-gallery{{ if $isCompact }} flow-gallery--compact{{ else }} flow-gallery--full{{ end }}"
+  data-flow-gallery
+  {{- with $template }} data-default-template="{{ . }}"{{ end }}
+  {{- if $isCompact }} data-compact="true"{{ end }}
+>
+  {{- if not $isCompact }}
+  <div class="flow-gallery__toolbar">
+    <input
+      class="flow-gallery__search"
+      type="search"
+      placeholder="搜索模板、节点或用途，例如：配音、首帧、编辑、时间线"
+      aria-label="搜索工作流模板"
+      data-flow-search
+    >
+    <select class="flow-gallery__group" aria-label="按分组筛选模板" data-flow-group>
+      <option value="all">全部分组</option>
+    </select>
+    <div class="flow-gallery__zoom" role="group" aria-label="画布缩放">
+      <button type="button" aria-label="放大" data-flow-zoom-in>＋</button>
+      <button type="button" aria-label="缩小" data-flow-zoom-out>－</button>
+      <button type="button" aria-label="适应画布" data-flow-fit>适应</button>
+    </div>
+  </div>
+  {{- end }}
+  <div class="flow-gallery__body">
+    {{- if not $isCompact }}
+    <div class="flow-gallery__list" data-flow-list aria-label="模板列表"></div>
+    {{- end }}
+    <div class="flow-gallery__stage">
+      <canvas class="flow-gallery__canvas" data-flow-canvas role="img" aria-label="工作流模板节点连线画布"></canvas>
+      <div class="flow-gallery__hint">拖拽空白平移 · 滚轮缩放{{ if not $isCompact }} · 点击节点查看详情{{ end }}</div>
+    </div>
+    {{- if not $isCompact }}
+    <aside class="flow-gallery__inspector" data-flow-inspector aria-live="polite"></aside>
+    {{- end }}
+  </div>
+  {{- with $caption }}
+  <figcaption class="flow-gallery__caption">{{ . }}</figcaption>
+  {{- end }}
+</figure>

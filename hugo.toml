@@ -11,6 +11,17 @@ defaultContentLanguage = "zh"
 title = "jeminw 操作文档"
 theme = "doc"
 
+# Windows 下主题内 static/css 软链会被 Git 检出成文本占位文件，且 Hugo 静态同步会跳过 Junction；
+# 这里直接把共享主题仓的真实 CSS 目录挂载到站点 static/css。
+[module]
+[[module.mounts]]
+source = "static"
+target = "static"
+
+[[module.mounts]]
+source = "../themes/css"
+target = "static/css"
+
 enableRobotsTXT = true
 enableGitInfo = false
 summaryLength = 70
@@ -27,8 +38,8 @@ copyright = "© 2026 jeminw · 操作文档 v0.1（草稿）"
   # 文档章节 section 名
   docsSection = "docs"
   mainSections = ["docs"]
-  # 文档站顶部「打开工作台」地址（本地开发）
-  appURL = "http://localhost:5180"
+  # 文档站顶部「打开工作台」地址
+  appURL = "https://jeminw.cn"
   # blog 主题自带的评论 / 统计 / 付费授权能力在覆盖层中不启用
   comments = false
   analyticsScript = ""
@@ -57,7 +68,7 @@ copyright = "© 2026 jeminw · 操作文档 v0.1（草稿）"
   startURL = "/docs/getting-started/"
   browseText = "浏览全部文档"
   browseURL = "/docs/"
-  points = ["六类创作节点", "画布连线编排", "后端统一计费", "本地优先存储"]
+  points = ["六类创作节点", "画布连线编排", "统一计费", "本地优先保存"]
   sectionTitle = "文档章节"
   sectionSub = "按使用顺序组织，新手建议从「快速开始」依次读起；老用户可直接跳到对应章节。"
   featuresTitle = "这套工作台能做什么"
@@ -75,12 +86,12 @@ copyright = "© 2026 jeminw · 操作文档 v0.1（草稿）"
 [[params.home.features]]
   icon = "billing"
   title = "统一计费"
-  desc = "所有节点由后端记账扣费，预扣、结算与退款口径一致，前端不碰余额。"
+  desc = "生成、编辑与后期任务统一计费，预扣、结算与退款口径清晰，账单可查。"
 
 [[params.home.features]]
   icon = "local"
   title = "本地优先"
-  desc = "素材与项目数据存于本地 IndexedDB，云端同步按需开启，隐私可控。"
+  desc = "素材与项目数据优先保存在当前浏览器本地，重要作品可下载或导出，隐私可控。"
 
 [markup]
   [markup.goldmark]
@@ -120,7 +131,7 @@ copyright = "© 2026 jeminw · 操作文档 v0.1（草稿）"
     url = "/docs/getting-started/"
     weight = 30
   [[menu.main]]
-    name = "创作节点"
+    name = "节点"
     url = "/docs/creation-nodes/"
     weight = 40
   [[menu.main]]

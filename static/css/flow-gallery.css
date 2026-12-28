@@ -1,0 +1,290 @@
+/* 节点流模板交互画布：仅用于 jdoc 05 章 */
+.flow-gallery {
+  margin: 24px 0 32px;
+  border: 1px solid var(--color-border-secondary, #e2e0d8);
+  border-radius: 24px;
+  background: var(--color-bg-card, #fbfaf6);
+  box-shadow: var(--doc-shadow-card, 0 1px 2px rgba(58, 61, 56, 0.05), 0 12px 32px -18px rgba(58, 61, 56, 0.28));
+  overflow: hidden;
+}
+
+.flow-gallery__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--color-border-secondary, #e2e0d8);
+  background: var(--color-bg-elevated, rgba(255, 255, 255, 0.72));
+}
+
+.flow-gallery__search {
+  flex: 1 1 220px;
+  min-width: 180px;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--color-border-primary, #d6d3c8);
+  border-radius: 999px;
+  background: var(--color-bg-primary, #f7f5ef);
+  color: var(--color-text-primary, #2f332f);
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.flow-gallery__search:focus {
+  border-color: var(--color-primary, #5f7a6b);
+  box-shadow: 0 0 0 3px rgba(95, 122, 107, 0.14);
+}
+
+.flow-gallery__group,
+.flow-gallery__zoom button {
+  height: 38px;
+  border: 1px solid var(--color-border-primary, #d6d3c8);
+  border-radius: 999px;
+  background: var(--color-bg-primary, #f7f5ef);
+  color: var(--color-text-secondary, #666b63);
+  font: inherit;
+  font-size: 13px;
+}
+
+.flow-gallery__group {
+  padding: 0 12px;
+  cursor: pointer;
+}
+
+.flow-gallery__zoom {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.flow-gallery__zoom button {
+  width: 38px;
+  padding: 0;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.flow-gallery__zoom button:hover {
+  background: var(--color-bg-hover, #eef1ec);
+  color: var(--color-primary-700, #466052);
+  border-color: var(--color-primary, #5f7a6b);
+}
+
+.flow-gallery__body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.flow-gallery__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--color-border-secondary, #e2e0d8);
+  max-height: 142px;
+  overflow-y: auto;
+  background: var(--color-bg-primary, #f7f5ef);
+}
+
+.flow-gallery__list-title {
+  flex: 0 0 100%;
+  margin: 0 2px 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: var(--color-text-tertiary, #8a8f86);
+}
+
+.flow-gallery__item {
+  flex: 0 0 auto;
+  display: block;
+  margin: 0;
+  padding: 9px 13px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--color-bg-card, #fbfaf6);
+  color: var(--color-text-secondary, #666b63);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.flow-gallery__item small {
+  display: none;
+}
+
+.flow-gallery__item:hover {
+  background: var(--color-bg-hover, #eef1ec);
+  color: var(--color-primary-700, #466052);
+}
+
+.flow-gallery__item.is-active {
+  background: var(--color-primary-bg, #e8f0eb);
+  border-color: rgba(95, 122, 107, 0.22);
+  color: var(--color-primary-700, #466052);
+  font-weight: 700;
+}
+
+.flow-gallery__stage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(95, 122, 107, 0.16) 1px, transparent 0) 0 0 / 22px 22px,
+    var(--color-bg-card, #fbfaf6);
+}
+
+.flow-gallery__canvas {
+  display: block;
+  width: 100%;
+  height: 320px;
+  min-height: 0;
+  cursor: grab;
+  touch-action: none;
+}
+
+.flow-gallery__canvas.is-dragging {
+  cursor: grabbing;
+}
+
+.flow-gallery__hint {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  padding: 7px 12px;
+  border: 1px solid var(--color-border-secondary, #e2e0d8);
+  border-radius: 999px;
+  background: rgba(251, 250, 246, 0.86);
+  color: var(--color-text-tertiary, #8a8f86);
+  font-size: 12px;
+  pointer-events: none;
+  backdrop-filter: blur(8px);
+}
+
+.flow-gallery__inspector {
+  border-top: 1px solid var(--color-border-secondary, #e2e0d8);
+  padding: 20px 22px;
+  background: var(--color-bg-elevated, rgba(255, 255, 255, 0.72));
+}
+
+.flow-gallery__inspector h4 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  color: var(--color-text-primary, #2f332f);
+}
+
+.flow-gallery__inspector .desc {
+  margin: 0 0 16px;
+  color: var(--color-text-secondary, #666b63);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.flow-gallery__inspector h5 {
+  margin: 16px 0 8px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--color-text-tertiary, #8a8f86);
+}
+
+.flow-gallery__port {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+  font-size: 12.5px;
+  color: var(--color-text-secondary, #666b63);
+}
+
+.flow-gallery__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--color-primary, #5f7a6b);
+  flex: 0 0 auto;
+}
+
+.flow-gallery__param {
+  padding: 8px 10px;
+  margin: 6px 0;
+  border-radius: 12px;
+  background: var(--color-bg-primary, #f7f5ef);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.flow-gallery__empty {
+  padding: 24px 12px;
+  color: var(--color-text-tertiary, #8a8f86);
+  font-size: 13px;
+  text-align: center;
+}
+
+.flow-gallery__caption {
+  padding: 12px 16px;
+  border-top: 1px solid var(--color-border-secondary, #e2e0d8);
+  background: var(--color-bg-primary, #f7f5ef);
+  color: var(--color-text-secondary, #666b63);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.flow-gallery--compact {
+  margin: 18px 0 26px;
+  border-radius: 20px;
+}
+
+.flow-gallery--compact .flow-gallery__stage,
+.flow-gallery--compact .flow-gallery__canvas {
+  height: 240px;
+}
+
+.flow-gallery--compact .flow-gallery__hint {
+  opacity: 0.72;
+}
+
+@media (max-width: 760px) {
+  .flow-gallery {
+    border-radius: 18px;
+  }
+
+  .flow-gallery__toolbar {
+    padding: 12px;
+  }
+
+  .flow-gallery__list {
+    max-height: 168px;
+    padding: 12px;
+  }
+
+  .flow-gallery__stage,
+  .flow-gallery__canvas {
+    height: 280px;
+  }
+
+  .flow-gallery--compact .flow-gallery__stage,
+  .flow-gallery--compact .flow-gallery__canvas {
+    height: 210px;
+  }
+
+  .flow-gallery__inspector {
+    padding: 16px;
+  }
+
+  .flow-gallery__caption {
+    padding: 10px 13px;
+    font-size: 12.5px;
+  }
+
+  .flow-gallery__hint {
+    display: none;
+  }
+}

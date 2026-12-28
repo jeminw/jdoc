@@ -55,11 +55,12 @@ jdoc/
 │       ├── getting-started/   # 01 快速开始（page bundle，index.md）
 │       ├── home-composer/     # 02 首页与一句话直建
 │       ├── workspace-canvas/  # 03 工作区与画布
-│       ├── creation-nodes/    # 04 创作组六入口 gen/edit/post
-│       ├── billing-credits/   # 05 计费与账号（lein / 积分 / 后端闸门）
-│       ├── assets-market/     # 06 素材库与市场
-│       ├── account-settings/  # 07 账号、头像与设置
-│       └── faq/               # 08 常见问题
+│       ├── creation-nodes/    # 04 节点 gen/edit/post
+│       ├── node-flows/        # 05 节点流与典型链路
+│       ├── billing-credits/   # 06 计费与账号（lein / 积分 / 后端闸门）
+│       ├── assets-market/     # 07 素材库与市场
+│       ├── account-settings/  # 08 账号、头像与设置
+│       └── faq/               # 09 常见问题
 └── themes -> /Volumes/About/themes   # 软链：主题仓根（内含 doc/ 与 css/）
 ```
 
@@ -213,7 +214,7 @@ ln -sfn /Volumes/About/themes /Volumes/About/jdoc/themes
 
 ## 8. 已知待办
 
-- 各章 `.shot` 截图占位待按真实界面补齐（优先：创作节点六入口、画布、头像裁剪、设置面板）。
+- 各章 `.shot` 截图占位待按真实界面补齐（优先：节点、节点流、画布、头像裁剪、设置面板）。
 - 站点尚未做 git commit；`public/` 与缓存已在 `.gitignore` 忽略。
 - 公开前脱敏：README / FAQ / `hugo.toml` 中的本机绝对路径、内部 alias、localhost 与运维信息需清理；并确定 LICENSE（代码 MIT / 文档 CC BY 4.0 等）。
 - 字体：`base.css` 通过绝对路径引用 `/fonts/zpix.woff2`、`/fonts/jexel.woff`，当前文档站未携带字体（回退系统字体）；如需像素字体，把字体放入 `themes/doc/static/fonts/` 并确认公开仓字体许可与体积（zpix 约 0.95 MB）。
