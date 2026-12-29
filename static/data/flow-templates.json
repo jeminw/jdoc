@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T06:58:44.561Z",
+  "generatedAt": "2026-12-29T14:58:37.248Z",
   "source": {
     "jeminwRoot": "G:\\jeminw",
     "templates": "src/flow/utils/templates.js",
@@ -263,13 +263,13 @@
         }
       ]
     },
-    "gen.image": {
-      "type": "gen.image",
-      "label": "生成・图片",
+    "control.image": {
+      "type": "control.image",
+      "label": "控制・图片",
       "icon": "gallery",
       "category": "process",
       "section": "gen",
-      "desc": "出图：接底图、正向、反向、机位；没图就是文生图；提词里用 @3 引用素材节点图。",
+      "desc": "配置图片生成：选 API、出图方式、比例尺寸、修复与 ControlNet，并接入底图 / 正反向提示词 / 机位；本身不运行，到「成品・图片」点运行提交。",
       "inputs": [
         {
           "key": "base",
@@ -307,6 +307,79 @@
           "label": "工具",
           "type": "select",
           "default": ""
+        },
+        {
+          "key": "ratio",
+          "label": "比例",
+          "type": "select",
+          "default": "1:1",
+          "hint": "选比例后，尺寸会跟着落到对应宽高比；卡片附图区先按这个比例占位",
+          "options": [
+            {
+              "value": "1:1",
+              "label": "1:1"
+            },
+            {
+              "value": "16:9",
+              "label": "16:9"
+            },
+            {
+              "value": "9:16",
+              "label": "9:16"
+            },
+            {
+              "value": "3:4",
+              "label": "3:4"
+            },
+            {
+              "value": "4:3",
+              "label": "4:3"
+            }
+          ]
+        },
+        {
+          "key": "size",
+          "label": "尺寸",
+          "type": "select",
+          "default": "1024x1024",
+          "options": [
+            {
+              "value": "512x512",
+              "label": "512x512"
+            },
+            {
+              "value": "832x1216",
+              "label": "832x1216"
+            },
+            {
+              "value": "1216x832",
+              "label": "1216x832"
+            },
+            {
+              "value": "896x1152",
+              "label": "896x1152"
+            },
+            {
+              "value": "1152x896",
+              "label": "1152x896"
+            },
+            {
+              "value": "1024x1024",
+              "label": "1024x1024"
+            },
+            {
+              "value": "1024x1536",
+              "label": "1024x1536"
+            },
+            {
+              "value": "1536x1024",
+              "label": "1536x1024"
+            },
+            {
+              "value": "2048x2048",
+              "label": "2048x2048"
+            }
+          ]
         },
         {
           "key": "mode",
@@ -372,16 +445,79 @@
           "min": 0,
           "max": 999999,
           "step": 1
+        },
+        {
+          "key": "enhance",
+          "label": "脸手修复",
+          "type": "switch",
+          "default": false,
+          "hint": "仅本地 SDXL 生效：检测脸/手并小区域重绘，改善缺手、歪脸；会增加耗时"
+        },
+        {
+          "key": "hires",
+          "label": "高清放大",
+          "type": "switch",
+          "default": false,
+          "hint": "仅本地 SDXL 生效：1.5 倍二阶段放大重绘，细节更好但更慢、更占显存"
+        },
+        {
+          "key": "controlnet",
+          "label": "姿势控制 CN",
+          "type": "switch",
+          "default": false,
+          "hint": "仅本地 SDXL：按姿势参考图的骨架控制动作，改善盘腿、结印、手脚畸形；会增加耗时与显存"
+        },
+        {
+          "key": "controlnetPreprocess",
+          "label": "姿势识别",
+          "type": "select",
+          "default": "mediapipe",
+          "hint": "把姿势照片转成 OpenPose 骨架；DWPose 对手部/全身更稳",
+          "options": [
+            {
+              "value": "mediapipe",
+              "label": "MediaPipe（默认，快）"
+            },
+            {
+              "value": "dwpose",
+              "label": "DWPose（全身+手，更准）"
+            },
+            {
+              "value": "openpose",
+              "label": "经典 OpenPose（仅本机验证）"
+            },
+            {
+              "value": "none",
+              "label": "原图已是骨架图"
+            }
+          ]
+        },
+        {
+          "key": "controlnetStrength",
+          "label": "控制强度",
+          "type": "number",
+          "default": 0.7,
+          "min": 0,
+          "max": 2,
+          "step": 0.05,
+          "hint": "越大越贴合姿势图，常用 0.5–0.9；过高会僵硬"
+        },
+        {
+          "key": "controlnetImage",
+          "label": "姿势参考图",
+          "type": "ref",
+          "accept": "image",
+          "hint": "上传目标姿势照片（全身 / 盘腿 / 手部特写），自动提取骨架；与底图互斥"
         }
       ]
     },
-    "gen.text": {
-      "type": "gen.text",
-      "label": "生成・文本",
+    "control.text": {
+      "type": "control.text",
+      "label": "控制・文本",
       "icon": "doctext",
       "category": "process",
       "section": "gen",
-      "desc": "出字：接一段正向提词，往下接文本。",
+      "desc": "配置文本生成：选 API，接一段正向提词，到「成品・文本」点运行。",
       "inputs": [
         {
           "key": "prompt",
@@ -405,13 +541,13 @@
         }
       ]
     },
-    "gen.audio": {
-      "type": "gen.audio",
-      "label": "生成・音频",
+    "control.audio": {
+      "type": "control.audio",
+      "label": "控制・音频",
       "icon": "voice",
       "category": "process",
       "section": "gen",
-      "desc": "出音：接一段文字稿，按稿配音。",
+      "desc": "配置配音：选 API 与音色，接一段文字稿，到「成品・音频」点运行。",
       "inputs": [
         {
           "key": "script",
@@ -432,16 +568,41 @@
           "label": "工具",
           "type": "select",
           "default": ""
+        },
+        {
+          "key": "voice",
+          "label": "音色",
+          "type": "select",
+          "default": "male-qn-qingse",
+          "hint": "接的是 MiniMax 的音色表，换厂商后这里要跟着换",
+          "options": [
+            {
+              "value": "male-qn-qingse",
+              "label": "青涩青年 · 男"
+            },
+            {
+              "value": "female-shaonv",
+              "label": "少女 · 女"
+            },
+            {
+              "value": "audiobook_male_1",
+              "label": "有声书 · 男"
+            },
+            {
+              "value": "audiobook_female_1",
+              "label": "有声书 · 女"
+            }
+          ]
         }
       ]
     },
-    "gen.video": {
-      "type": "gen.video",
-      "label": "生成・视频",
+    "control.video": {
+      "type": "control.video",
+      "label": "控制・视频",
       "icon": "video",
       "category": "process",
       "section": "gen",
-      "desc": "出视：接正向、机位；首帧接「首帧」口、尾帧接「尾帧」口，角色由连线决定。",
+      "desc": "配置视频生成：选 API、时长 / 分辨率，接正向、机位、首帧 / 尾帧，到「成品・视频」点运行。",
       "inputs": [
         {
           "key": "first_frame",
@@ -477,6 +638,37 @@
           "label": "工具",
           "type": "select",
           "default": ""
+        },
+        {
+          "key": "duration",
+          "label": "时长",
+          "type": "number",
+          "default": 5,
+          "min": 2,
+          "max": 15,
+          "step": 1,
+          "hint": "秒。按秒计费，5 秒是常用档"
+        },
+        {
+          "key": "resolution",
+          "label": "分辨率",
+          "type": "select",
+          "default": "720p",
+          "hint": "720p 性价比最好，1080p 贵两倍多",
+          "options": [
+            {
+              "value": "480p",
+              "label": "480p"
+            },
+            {
+              "value": "720p",
+              "label": "720p"
+            },
+            {
+              "value": "1080p",
+              "label": "1080p"
+            }
+          ]
         }
       ]
     },
@@ -486,7 +678,7 @@
       "icon": "edit",
       "category": "process",
       "section": "edit",
-      "desc": "对单张已有照片做裁剪、调色、抠图、滤镜等处理；可接一段文本指令（如 gen.text 扩写后的描述），由后端编辑 API 在原图上处理。当前文本口已就绪、编辑 API 接入中，运行按原图透传。",
+      "desc": "对单张已有照片做裁剪、调色、抠图、滤镜等处理；可接一段文本指令（如 control.text 扩写后的描述），由后端编辑 API 在原图上处理。当前文本口已就绪、编辑 API 接入中，运行按原图透传。",
       "inputs": [
         {
           "key": "image",
@@ -566,13 +758,13 @@
       ],
       "params": []
     },
-    "view.image": {
-      "type": "view.image",
-      "label": "预览・图片",
+    "result.image": {
+      "type": "result.image",
+      "label": "成品・图片",
       "icon": "gallery",
-      "category": "preview",
+      "category": "result",
       "section": "",
-      "desc": "成品出口：接住上游图片，在这里定比例 / 尺寸 / 张数并看成片，可继续往下游传。",
+      "desc": "成品出口与运行开关：汇总上游控制节点的数据，点运行提交后端扣费并展示成片；可继续往下游传。比例 / 尺寸在「控制・图片」上配置。",
       "inputs": [
         {
           "key": "image",
@@ -589,68 +781,6 @@
       ],
       "params": [
         {
-          "key": "ratio",
-          "label": "比例",
-          "type": "select",
-          "default": "1:1",
-          "hint": "选比例后，尺寸会跟着落到对应宽高比；卡片附图区先按这个比例占位",
-          "options": [
-            {
-              "value": "1:1",
-              "label": "1:1"
-            },
-            {
-              "value": "16:9",
-              "label": "16:9"
-            },
-            {
-              "value": "9:16",
-              "label": "9:16"
-            },
-            {
-              "value": "3:4",
-              "label": "3:4"
-            },
-            {
-              "value": "4:3",
-              "label": "4:3"
-            }
-          ]
-        },
-        {
-          "key": "size",
-          "label": "尺寸",
-          "type": "select",
-          "default": "1024x1024",
-          "options": [
-            {
-              "value": "1024x1024",
-              "label": "1024x1024"
-            },
-            {
-              "value": "1024x1536",
-              "label": "1024x1536"
-            },
-            {
-              "value": "1536x1024",
-              "label": "1536x1024"
-            },
-            {
-              "value": "2048x2048",
-              "label": "2048x2048"
-            }
-          ]
-        },
-        {
-          "key": "n",
-          "label": "张数",
-          "type": "number",
-          "default": 1,
-          "min": 1,
-          "max": 4,
-          "step": 1
-        },
-        {
           "key": "fit",
           "label": "比例占图",
           "type": "switch",
@@ -658,13 +788,13 @@
         }
       ]
     },
-    "view.text": {
-      "type": "view.text",
-      "label": "预览・文本",
+    "result.text": {
+      "type": "result.text",
+      "label": "成品・文本",
       "icon": "doctext",
-      "category": "preview",
+      "category": "result",
       "section": "",
-      "desc": "接住上游生成的文本，在节点上直接看，可继续往下游传。",
+      "desc": "成品出口与运行开关：汇总上游文本，点运行提交并展示，可复制 / 导出，也可继续往下游传。",
       "inputs": [
         {
           "key": "text",
@@ -681,13 +811,13 @@
       ],
       "params": []
     },
-    "view.audio": {
-      "type": "view.audio",
-      "label": "预览・音频",
+    "result.audio": {
+      "type": "result.audio",
+      "label": "成品・音频",
       "icon": "voice",
-      "category": "preview",
+      "category": "result",
       "section": "",
-      "desc": "成品出口：接住上游音频，在这里定音色并听成片，可继续往下游传。",
+      "desc": "成品出口与运行开关：汇总上游配音，点运行提交后端扣费并播放；音色在「控制・音频」上配置。",
       "inputs": [
         {
           "key": "audio",
@@ -702,41 +832,15 @@
           "type": "audio"
         }
       ],
-      "params": [
-        {
-          "key": "voice",
-          "label": "音色",
-          "type": "select",
-          "default": "male-qn-qingse",
-          "hint": "接的是 MiniMax 的音色表，换厂商后这里要跟着换",
-          "options": [
-            {
-              "value": "male-qn-qingse",
-              "label": "青涩青年 · 男"
-            },
-            {
-              "value": "female-shaonv",
-              "label": "少女 · 女"
-            },
-            {
-              "value": "audiobook_male_1",
-              "label": "有声书 · 男"
-            },
-            {
-              "value": "audiobook_female_1",
-              "label": "有声书 · 女"
-            }
-          ]
-        }
-      ]
+      "params": []
     },
-    "view.video": {
-      "type": "view.video",
-      "label": "预览・视频",
+    "result.video": {
+      "type": "result.video",
+      "label": "成品・视频",
       "icon": "video",
-      "category": "preview",
+      "category": "result",
       "section": "",
-      "desc": "成品出口：接住上游视频，在这里定时长 / 分辨率并看成片，可继续往下游传。",
+      "desc": "成品出口与运行开关：汇总上游视频，点运行提交后端扣费并播放；时长 / 分辨率在「控制・视频」上配置。",
       "inputs": [
         {
           "key": "video",
@@ -751,39 +855,7 @@
           "type": "video"
         }
       ],
-      "params": [
-        {
-          "key": "duration",
-          "label": "时长",
-          "type": "number",
-          "default": 5,
-          "min": 2,
-          "max": 15,
-          "step": 1,
-          "hint": "秒。按秒计费，5 秒是常用档"
-        },
-        {
-          "key": "resolution",
-          "label": "分辨率",
-          "type": "select",
-          "default": "720p",
-          "hint": "720p 性价比最好，1080p 贵两倍多",
-          "options": [
-            {
-              "value": "480p",
-              "label": "480p"
-            },
-            {
-              "value": "720p",
-              "label": "720p"
-            },
-            {
-              "value": "1080p",
-              "label": "1080p"
-            }
-          ]
-        }
-      ]
+      "params": []
     }
   },
   "templates": [
@@ -812,7 +884,7 @@
         },
         {
           "id": "n1",
-          "type": "gen.image",
+          "type": "control.image",
           "x": 380,
           "y": 100,
           "params": {}
@@ -851,7 +923,7 @@
         },
         {
           "id": "n2",
-          "type": "gen.image",
+          "type": "control.image",
           "x": 380,
           "y": 110,
           "params": {
@@ -914,7 +986,7 @@
         },
         {
           "id": "n4",
-          "type": "gen.image",
+          "type": "control.image",
           "x": 620,
           "y": 170,
           "params": {
@@ -977,7 +1049,7 @@
         },
         {
           "id": "n2",
-          "type": "gen.image",
+          "type": "control.image",
           "x": 380,
           "y": 150,
           "params": {}
@@ -1023,7 +1095,7 @@
         },
         {
           "id": "n2",
-          "type": "gen.image",
+          "type": "control.image",
           "x": 380,
           "y": 110,
           "params": {
@@ -1072,7 +1144,7 @@
         },
         {
           "id": "n2",
-          "type": "gen.image",
+          "type": "control.image",
           "x": 380,
           "y": 110,
           "params": {
@@ -1128,7 +1200,7 @@
         },
         {
           "id": "n3",
-          "type": "gen.image",
+          "type": "control.image",
           "x": 560,
           "y": 150,
           "params": {
@@ -1198,7 +1270,7 @@
         },
         {
           "id": "n4",
-          "type": "gen.image",
+          "type": "control.image",
           "x": 560,
           "y": 180,
           "params": {
@@ -1268,7 +1340,7 @@
         },
         {
           "id": "n3",
-          "type": "gen.image",
+          "type": "control.image",
           "x": 560,
           "y": 160,
           "params": {
@@ -1324,7 +1396,7 @@
         },
         {
           "id": "n2",
-          "type": "gen.image",
+          "type": "control.image",
           "x": 380,
           "y": 170,
           "params": {}
@@ -1370,7 +1442,7 @@
         },
         {
           "id": "n2",
-          "type": "gen.image",
+          "type": "control.image",
           "x": 380,
           "y": 170,
           "params": {}
@@ -1416,7 +1488,7 @@
         },
         {
           "id": "n2",
-          "type": "gen.image",
+          "type": "control.image",
           "x": 380,
           "y": 170,
           "params": {}
@@ -1455,7 +1527,7 @@
         },
         {
           "id": "n1",
-          "type": "gen.text",
+          "type": "control.text",
           "x": 380,
           "y": 110,
           "params": {}
@@ -1487,7 +1559,7 @@
         },
         {
           "id": "n1",
-          "type": "gen.text",
+          "type": "control.text",
           "x": 380,
           "y": 110,
           "params": {}
@@ -1519,7 +1591,7 @@
         },
         {
           "id": "n1",
-          "type": "gen.audio",
+          "type": "control.audio",
           "x": 380,
           "y": 110,
           "params": {}
@@ -1558,7 +1630,7 @@
         },
         {
           "id": "n2",
-          "type": "gen.video",
+          "type": "control.video",
           "x": 380,
           "y": 170,
           "params": {}
@@ -1597,7 +1669,7 @@
         },
         {
           "id": "n1",
-          "type": "gen.video",
+          "type": "control.video",
           "x": 380,
           "y": 110,
           "params": {}
@@ -1643,7 +1715,7 @@
         },
         {
           "id": "n3",
-          "type": "gen.video",
+          "type": "control.video",
           "x": 560,
           "y": 170,
           "params": {}
@@ -1696,7 +1768,7 @@
         },
         {
           "id": "n2",
-          "type": "gen.image",
+          "type": "control.image",
           "x": 380,
           "y": 110,
           "params": {
@@ -1744,7 +1816,7 @@
         },
         {
           "id": "n2",
-          "type": "gen.image",
+          "type": "control.image",
           "x": 380,
           "y": 110,
           "params": {
@@ -1799,7 +1871,7 @@
         },
         {
           "id": "n3",
-          "type": "gen.image",
+          "type": "control.image",
           "x": 560,
           "y": 170,
           "params": {
@@ -1855,7 +1927,7 @@
         },
         {
           "id": "n2",
-          "type": "gen.image",
+          "type": "control.image",
           "x": 380,
           "y": 110,
           "params": {
@@ -1917,7 +1989,7 @@
         },
         {
           "id": "n4",
-          "type": "gen.image",
+          "type": "control.image",
           "x": 560,
           "y": 180,
           "params": {
@@ -1973,7 +2045,7 @@
         },
         {
           "id": "n1",
-          "type": "gen.image",
+          "type": "control.image",
           "x": 380,
           "y": 100,
           "params": {
@@ -2021,7 +2093,7 @@
         },
         {
           "id": "n3",
-          "type": "gen.image",
+          "type": "control.image",
           "x": 560,
           "y": 180,
           "params": {
@@ -2084,7 +2156,7 @@
         },
         {
           "id": "n3",
-          "type": "gen.image",
+          "type": "control.image",
           "x": 560,
           "y": 160,
           "params": {
@@ -2139,7 +2211,7 @@
         },
         {
           "id": "n2",
-          "type": "gen.image",
+          "type": "control.image",
           "x": 380,
           "y": 130,
           "params": {
@@ -2195,7 +2267,7 @@
         },
         {
           "id": "n3",
-          "type": "gen.video",
+          "type": "control.video",
           "x": 560,
           "y": 170,
           "params": {}
@@ -2241,7 +2313,7 @@
         },
         {
           "id": "n1",
-          "type": "gen.image",
+          "type": "control.image",
           "x": 380,
           "y": 100,
           "params": {}
@@ -2259,9 +2331,9 @@
     },
     {
       "key": "t2i-view",
-      "label": "文生图预览",
+      "label": "文生图成品",
       "icon": "gallery",
-      "desc": "提示词生成图片并接到预览出口",
+      "desc": "提示词生成图片并接到成品出口",
       "group": "image",
       "nodes": [
         {
@@ -2273,14 +2345,14 @@
         },
         {
           "id": "n1",
-          "type": "gen.image",
+          "type": "control.image",
           "x": 360,
           "y": 130,
           "params": {}
         },
         {
           "id": "n2",
-          "type": "view.image",
+          "type": "result.image",
           "x": 660,
           "y": 130,
           "params": {}
@@ -2305,9 +2377,9 @@
     },
     {
       "key": "text-view",
-      "label": "文本生成预览",
+      "label": "文本生成成品",
       "icon": "doctext",
-      "desc": "文案生成后接到文本预览节点",
+      "desc": "文案生成后接到文本成品节点",
       "group": "text",
       "nodes": [
         {
@@ -2319,14 +2391,14 @@
         },
         {
           "id": "n1",
-          "type": "gen.text",
+          "type": "control.text",
           "x": 360,
           "y": 130,
           "params": {}
         },
         {
           "id": "n2",
-          "type": "view.text",
+          "type": "result.text",
           "x": 660,
           "y": 130,
           "params": {}
@@ -2351,9 +2423,9 @@
     },
     {
       "key": "audio-voice-view",
-      "label": "文字配音预览",
+      "label": "文字配音成品",
       "icon": "voice",
-      "desc": "文字稿生成配音并在预览节点试听",
+      "desc": "文字稿生成配音并在成品节点试听",
       "group": "audio",
       "nodes": [
         {
@@ -2365,14 +2437,14 @@
         },
         {
           "id": "n1",
-          "type": "gen.audio",
+          "type": "control.audio",
           "x": 360,
           "y": 130,
           "params": {}
         },
         {
           "id": "n2",
-          "type": "view.audio",
+          "type": "result.audio",
           "x": 660,
           "y": 130,
           "params": {}
@@ -2397,9 +2469,9 @@
     },
     {
       "key": "video-img-view",
-      "label": "图生视频预览",
+      "label": "图生视频成品",
       "icon": "video",
-      "desc": "首帧图加描述生成视频并预览",
+      "desc": "首帧图加描述生成视频并在成品查看",
       "group": "video",
       "nodes": [
         {
@@ -2418,14 +2490,14 @@
         },
         {
           "id": "n2",
-          "type": "gen.video",
+          "type": "control.video",
           "x": 350,
           "y": 160,
           "params": {}
         },
         {
           "id": "n3",
-          "type": "view.video",
+          "type": "result.video",
           "x": 670,
           "y": 160,
           "params": {}
@@ -2485,7 +2557,7 @@
         },
         {
           "id": "n3",
-          "type": "view.image",
+          "type": "result.image",
           "x": 670,
           "y": 160,
           "params": {}
@@ -2519,7 +2591,7 @@
       "key": "post-timeline",
       "label": "时间线成片",
       "icon": "video",
-      "desc": "视频和音频汇入时间线，导出成片预览",
+      "desc": "音频、视频先在成品节点确认，再汇入时间线导出成片",
       "group": "video",
       "nodes": [
         {
@@ -2531,43 +2603,57 @@
         },
         {
           "id": "n1",
-          "type": "gen.audio",
-          "x": 330,
+          "type": "control.audio",
+          "x": 320,
           "y": 70,
           "params": {}
         },
         {
           "id": "n2",
+          "type": "result.audio",
+          "x": 600,
+          "y": 70,
+          "params": {}
+        },
+        {
+          "id": "n3",
           "type": "media.image",
           "x": 40,
           "y": 250,
           "params": {}
         },
         {
-          "id": "n3",
+          "id": "n4",
           "type": "text.prompt",
           "x": 40,
           "y": 390,
           "params": {}
         },
         {
-          "id": "n4",
-          "type": "gen.video",
-          "x": 330,
+          "id": "n5",
+          "type": "control.video",
+          "x": 320,
           "y": 300,
           "params": {}
         },
         {
-          "id": "n5",
+          "id": "n6",
+          "type": "result.video",
+          "x": 600,
+          "y": 300,
+          "params": {}
+        },
+        {
+          "id": "n7",
           "type": "post.timeline",
-          "x": 650,
+          "x": 880,
           "y": 190,
           "params": {}
         },
         {
-          "id": "n6",
-          "type": "view.video",
-          "x": 930,
+          "id": "n8",
+          "type": "result.video",
+          "x": 1160,
           "y": 190,
           "params": {}
         }
@@ -2584,35 +2670,49 @@
           "id": "e1",
           "from": "n1",
           "fromPort": "audio",
-          "to": "n5",
+          "to": "n2",
           "toPort": "audio"
         },
         {
           "id": "e2",
           "from": "n2",
-          "fromPort": "image",
-          "to": "n4",
-          "toPort": "first_frame"
+          "fromPort": "audio",
+          "to": "n7",
+          "toPort": "audio"
         },
         {
           "id": "e3",
           "from": "n3",
-          "fromPort": "text",
-          "to": "n4",
-          "toPort": "prompt"
+          "fromPort": "image",
+          "to": "n5",
+          "toPort": "first_frame"
         },
         {
           "id": "e4",
           "from": "n4",
-          "fromPort": "video",
+          "fromPort": "text",
           "to": "n5",
-          "toPort": "video"
+          "toPort": "prompt"
         },
         {
           "id": "e5",
           "from": "n5",
           "fromPort": "video",
           "to": "n6",
+          "toPort": "video"
+        },
+        {
+          "id": "e6",
+          "from": "n6",
+          "fromPort": "video",
+          "to": "n7",
+          "toPort": "video"
+        },
+        {
+          "id": "e7",
+          "from": "n7",
+          "fromPort": "video",
+          "to": "n8",
           "toPort": "video"
         }
       ]

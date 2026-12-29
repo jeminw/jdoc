@@ -52,7 +52,7 @@ draft: false
 - 卡片展示封面、标题与作者信息（有头像时显示头像，加载失败时回退为默认用户图标）；
 - 点击作品可查看详情，并可基于它进入相应的创作 / 市场流程。
 
-{{< flow-gallery template="t2i-view" compact="true" caption="模板流程示意：精选作品可理解为已生成并公开的成品；画布仅示意图片生成与预览链路，非首页作品卡片。" >}}
+{{< flow-gallery template="t2i-view" compact="true" caption="模板流程示意：精选作品可理解为已生成并公开的成品；画布仅示意图片生成与成品链路，非首页作品卡片。" >}}
 
 ## 市场入口
 
@@ -71,7 +71,7 @@ draft: false
 
 画布对话坞默认收起，点击展开或发送消息时会临时展开；对话中确认的修改会以节点 / 参数变更的形式落到画布，遵循「先诊断、候选方案确认后再写入」的闭环。
 
-{{< flow-gallery template="edit-photo" compact="true" caption="模板流程示意：对话坞中的修改会落到当前项目节点；以照片编辑为例，原图与修改指令进入 edit.photo 后输出预览。" >}}
+{{< flow-gallery template="edit-photo" compact="true" caption="模板流程示意：对话坞中的修改会落到当前项目节点；以照片编辑为例，原图与修改指令进入 edit.photo 后输出到成品节点。" >}}
 
 **下一步**
 
