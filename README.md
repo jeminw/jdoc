@@ -57,10 +57,13 @@ jdoc/
 │       ├── workspace-canvas/  # 03 工作区与画布
 │       ├── creation-nodes/    # 04 节点 gen/edit/post
 │       ├── node-flows/        # 05 节点流与典型链路
-│       ├── billing-credits/   # 06 计费与账号（lein / 积分 / 后端闸门）
-│       ├── assets-market/     # 07 素材库与市场
-│       ├── account-settings/  # 08 账号、头像与设置
-│       └── faq/               # 09 常见问题
+│       ├── project-library/   # 06 我的资产 / 项目库
+│       ├── node-library/      # 07 我的资产 / 节点库
+│       ├── media-library/     # 08 我的资产 / 媒体库
+│       ├── elements-library/  # 09 我的资产 / 元素库
+│       ├── supply-market/     # 10 供需市场
+│       ├── billing-account/   # 11 计费、账号与设置
+│       └── faq/               # 12 常见问题
 └── themes -> /Volumes/About/themes   # 软链：主题仓根（内含 doc/ 与 css/）
 ```
 

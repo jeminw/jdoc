@@ -135,8 +135,8 @@ copyright = "© 2026 jeminw · 操作文档 v0.1（草稿）"
     url = "/docs/creation-nodes/"
     weight = 40
   [[menu.main]]
-    name = "计费与账号"
-    url = "/docs/billing-credits/"
+    name = "计费账号"
+    url = "/docs/billing-account/"
     weight = 50
   [[menu.main]]
     name = "常见问题"
